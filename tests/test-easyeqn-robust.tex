@@ -1,0 +1,9 @@
+% the math commands must survive moving arguments (table of contents)
+\documentclass{article}
+\usepackage[math]{easyeqn}
+\begin{document}
+\tableofcontents
+\section{$\frac{1}{2}$, $\frac[1pt]{a}{b}$, $\SUM{i}{n}$, $\PROD{i}{n}$,
+         $\ParDer[x]{f}$, $\TotDer[t]{y}$, $\eqbox{x}$}
+\typeout{TEST easyeqn-robust PASS}
+\end{document}

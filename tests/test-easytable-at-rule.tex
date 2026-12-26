@@ -1,0 +1,12 @@
+% an @ typed in the document (catcode 12) means "no rule", like in the package
+\documentclass{article}
+\usepackage{easytable}
+\newbox\bA\newbox\bB\newbox\bC
+\begin{document}
+\setbox\bA\hbox{\begin{TAB}{c@c|c}{c|c}a&b&c\\d&e&f\end{TAB}}
+\setbox\bB\hbox{\begin{TAB}{cc|c}{c|c}a&b&c\\d&e&f\end{TAB}}
+% a space in the specification is ignored
+\setbox\bC\hbox{\begin{TAB}{c c|c}{c|c}a&b&c\\d&e&f\end{TAB}}
+\typeout{TEST easytable-at-rule \ifdim\wd\bA=\wd\bB PASS\else FAIL\fi}
+\typeout{TEST easytable-space-in-spec \ifdim\wd\bC=\wd\bB PASS\else FAIL\fi}
+\end{document}

@@ -47,6 +47,12 @@
 \@whilenum\@tempcnta>\z@\do{%
 \expandafter\global\expandafter\newbox\csname @easy@box\romannumeral\@tempcnta\endcsname
 \advance\@tempcnta by\m@ne}
+% \@easy@newlevel: enter a new nesting level, allocating its box if the
+% eight preallocated ones are not enough
+\def\@easy@newlevel{%
+  \advance\@easy@level\@ne
+  \@ifundefined{@easy@box\romannumeral\@easy@level}%
+    {\expandafter\newbox\csname @easy@box\romannumeral\@easy@level\endcsname}{}}
 
 \def\@easy@ifnextchar#1#2#3{%
   \let\reserved@d=#1%
@@ -148,11 +154,30 @@
 % \@easy@align => rcl
 % \@easy@rules => |;@@
 %
+% \@easy@tokis{c}
+% set \if@tempswa true when the token \@tempb (taken with \futurelet) is
+% the character c with catcode 11 (letter), 12 (other) or 13 (active and
+% defined, e.g. a babel shorthand). An @ typed in the document (catcode
+% 12) is thus recognized as well as one in this file (catcode 11).
+\def\@easy@tokis#1{%
+  \begingroup
+    \lccode`\~=`#1\lccode`\A=`#1\lccode`\?=`#1\relax
+    \lowercase{\endgroup
+      \let\@easy@c@let=A\let\@easy@c@oth=?\def\@easy@c@act{~}}%
+  \@tempswafalse
+  \ifx\@tempb\@easy@c@let\@tempswatrue\fi
+  \ifx\@tempb\@easy@c@oth\@tempswatrue\fi
+  \expandafter\ifx\@easy@c@act\@undefined\else
+    \expandafter\ifx\expandafter\@tempb\@easy@c@act\@tempswatrue\fi
+  \fi}
+
 \def\@easy@parsea{\futurelet\@tempb\@easy@parseb}
 \def\@easy@parseb{%parse column separator
   \def\next{\xdef\@easy@rules{@\@easy@rules}\@easy@parsec}%
+  \ifx\@tempb\@sptoken\def\next{\@easy@skip@space\@easy@parsea}\fi
   \@tfor\@tempa:=@.;:|0123456789\do{%
-     \expandafter\ifx\expandafter\@tempb\@tempa%
+     \expandafter\@easy@tokis\@tempa
+     \if@tempswa
         \xdef\@easy@rules{\@tempa\@easy@rules}
         \def\next##1{\@easy@parsec}%
         \@break@tfor%
@@ -163,25 +188,33 @@
 
 \def\@easy@parsec{\futurelet\@tempb\@easy@parsed}
 \def\@easy@parsed{% parse column alignment
-  \def\next{\@easy@parse@error}%
+  \let\next\@easy@parse@error
   \ifx\@tempb\end%
      \def\next##1{}% eat end
+  \else\ifx\@tempb\@sptoken
+     \def\next{\@easy@skip@space\@easy@parsec}%
   \else
      \expandafter\@tfor\expandafter\@tempa\expandafter:\expandafter=\@easy@list@align\do{%
-        \expandafter\ifx\expandafter\@tempb\@tempa%
+        \expandafter\@easy@tokis\@tempa
+        \if@tempswa
            \xdef\@easy@align{\@tempa\@easy@align}%
            \def\next##1{\@easy@parsea}%
            \@break@tfor%
         \fi%
      }
-  \fi%
+  \fi\fi%
   \next%
 }
 
+% an unrecognized token is reported and skipped, then parsing goes on
 \@easy@enable@space
-\def\@easy@parse@error{%
-\PackageWarningNoLine{`easy'}%
-{unrecognized command \meaning\@tempb \space on line \the\inputlineno}}
+% \@easy@skip@space\next: remove one space token, then do \next
+\def\@easy@skip@space#1{\def\@easy@after@space{#1}%
+  \afterassignment\@easy@after@space\let\@tempa= }
+\def\@easy@parse@error#1{%
+\PackageWarning{easy}%
+{unrecognized character `\detokenize{#1}' in the column/row
+ specification: ignored}\@easy@parsec}
 \@easy@disable@space
 
 \newdimen\@easy@dash@len \@easy@dash@len=5pt\relax
@@ -211,41 +244,33 @@
 %        +---+        +----------+      |
 %       height  sep1     width     sep2
 %
+% The pattern is repeated with \xleaders, so the pieces are spread
+% evenly over the whole length (no solid stub at the end) and the cost does
+% not grow with the number of dashes. The line ends with a full piece
+% (dot, sep1, dash) instead of a gap; a length shorter than that piece
+% gives a solid rule.
 \def\@easy@h@dashes#1#2#3#4#5{%
-  \setbox\@tempboxa\hbox{}%
-  \@tempdima=#1\relax%
-  \@tempcnta=\@ne%
-  \loop\advance\@tempcnta by\@ne%
-    \ifodd\@tempcnta%
-      \setbox0\@easy@h@dash{#2}{#2}{#3}%
-    \else
-      \setbox0\@easy@h@dash{#2}{#4}{#5}
-    \fi%
-    \@tempdimb=\wd\@tempboxa\relax\advance\@tempdimb by\wd0\relax
-  \ifdim\@tempdimb<\@tempdima\relax%
-    \setbox\@tempboxa\hbox{\unhbox\@tempboxa\unhbox0}%
-  \repeat%
-  \advance\@tempdima by -\wd\@tempboxa\relax%
-  \@tempdimb=\ht\@tempboxa\relax%
-  \hbox{\unhbox\@tempboxa\vrule\@width\@tempdima\@height\@tempdimb\@depth\z@}
-}  
+  \setbox\@tempboxa\hbox{\vrule\@width#2\@height#2\@depth\z@\kern#3%
+                         \vrule\@width#4\@height#2\@depth\z@}%
+  \@tempdima=#1\relax
+  \ifdim\@tempdima<\wd\@tempboxa
+    \hbox{\vrule\@width\@tempdima\@height#2\@depth\z@}%
+  \else
+    \hbox to\@tempdima{\xleaders\hbox{\unhcopy\@tempboxa\kern#5}\hfil
+                       \box\@tempboxa}%
+  \fi
+}
 \def\@easy@v@dashes#1#2#3#4#5{%
-  \setbox\@tempboxa\vbox{}%
-  \@tempdima=#1\relax%
-  \@tempcnta=\@ne%
-  \loop\advance\@tempcnta by\@ne%
-    \ifodd\@tempcnta%
-      \setbox0\@easy@v@dash{#2}{#2}{#3}
-    \else%
-      \setbox0\@easy@v@dash{#2}{#4}{#5}
-    \fi%
-    \@tempdimb=\ht\@tempboxa\relax\advance\@tempdimb by\ht0\relax%
-  \ifdim\@tempdimb<\@tempdima\relax%
-    \setbox\@tempboxa\vbox{\unvbox\@tempboxa\unvbox0}%
-  \repeat%
-  \advance\@tempdima by -\ht\@tempboxa\relax%
-  \@tempdimb=\wd\@tempboxa\relax%
-  \vbox{\unvbox\@tempboxa\hrule\@width\@tempdimb\@height\@tempdima\@depth\z@}
+  \setbox\@tempboxa\vbox{\hrule\@width#2\@height#2\@depth\z@\kern#3%
+                         \hrule\@width#2\@height#4\@depth\z@}%
+  \@tempdima=#1\relax
+  \ifdim\@tempdima<\ht\@tempboxa
+    \vbox{\hrule\@width#2\@height\@tempdima\@depth\z@}%
+  \else
+    \vbox to\@tempdima{\offinterlineskip
+                       \xleaders\vbox{\unvcopy\@tempboxa\kern#5}\vfil
+                       \box\@tempboxa}%
+  \fi
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

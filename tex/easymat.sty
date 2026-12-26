@@ -49,7 +49,8 @@
     \crcr
   }%
   \@tfor\@tempa:=.;:-|0123456789\do{%
-    \expandafter\ifx\expandafter\@tempb\@tempa
+    \expandafter\@easy@tokis\@tempa
+    \if@tempswa
       \def\next##1{
          \@easy@xdef(@easy@row@rules\romannumeral\@easy@level)
             {\@tempa\csname @easy@row@rules\romannumeral\@easy@level\endcsname}
@@ -81,7 +82,7 @@
   \g@addto@macro\@mat@preamble{$\displaystyle{##}$\crcr}
 }
 
-\def\MAT{\advance\@easy@level\@ne\@easy@ifnextchar({\@MAT}{\@MAT(@)}}
+\def\MAT{\@easy@newlevel\@easy@ifnextchar({\@MAT}{\@MAT(@)}}
 \def\@MAT(#1){
   \def\@mat@split##1,##2,##3,##4\end{
     \@easy@xdef(@mat@balance\romannumeral\@easy@level){##1}%

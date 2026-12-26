@@ -1,0 +1,8 @@
+% more than eight nested matrices (only eight boxes were preallocated)
+\documentclass{article}
+\usepackage{easybmat}
+\def\N#1{\begin{BMAT}{c}{c}#1\end{BMAT}}
+\begin{document}
+\setbox0\hbox{$\N{\N{\N{\N{\N{\N{\N{\N{\N{\N{x}}}}}}}}}}$}
+\typeout{TEST easybmat-nesting \ifdim\wd0>0pt PASS\else FAIL\fi}
+\end{document}

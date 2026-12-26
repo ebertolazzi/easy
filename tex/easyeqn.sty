@@ -90,7 +90,7 @@
 }
 
 \newcommand{\easyparderstandard}{%
-    \def\ParDer[{%
+    \protected\def\ParDer[{%
         \global\@EQ@DIFF@n=\z@
         \global\@EQ@DIFF@ntot=\z@
         \global\let\@EQ@DIFF@x\@empty
@@ -100,7 +100,7 @@
         \futurelet\@tempb\@EQ@DIFF@parsea}
 }
 \newcommand{\easyparderinline}{%
-    \def\ParDer[{%
+    \protected\def\ParDer[{%
         \global\@EQ@DIFF@n=\z@
         \global\@EQ@DIFF@ntot=\z@
         \global\let\@EQ@DIFF@x\@empty
@@ -113,7 +113,7 @@
 % total derivative: \TotDer[xx]{f}, as a fraction (default) or inline,
 % independently of \easyparderstandard/\easyparderinline
 \newcommand{\easytotderstandard}{%
-    \def\TotDer[{%
+    \protected\def\TotDer[{%
         \global\@EQ@DIFF@n=\z@
         \global\@EQ@DIFF@ntot=\z@
         \global\let\@EQ@DIFF@x\@empty
@@ -123,7 +123,7 @@
         \futurelet\@tempb\@EQ@DIFF@parsea}
 }
 \newcommand{\easytotderinline}{%
-    \def\TotDer[{%
+    \protected\def\TotDer[{%
         \global\@EQ@DIFF@n=\z@
         \global\@EQ@DIFF@ntot=\z@
         \global\let\@EQ@DIFF@x\@empty
@@ -168,21 +168,21 @@
     }{%
       \def\binom#1#2{{#1\atopwithdelims()#2}}
 
-      \def\frac{\@ifnextchar[\@EQ@frac\@EQ@frac@}
+      \DeclareRobustCommand\frac{\@ifnextchar[\@EQ@frac\@EQ@frac@}
       \def\@EQ@frac[#1]#2#3{{\begingroup#2\endgroup\above#1#3}}
       \def\@EQ@frac@#1#2{{\begingroup#1\endgroup\over#2}}
 
-      \providecommand{\dfrac}{\@ifnextchar[\@EQ@dfrac\@EQ@dfrac@}
+      \@ifundefined{dfrac}{\DeclareRobustCommand\dfrac{\@ifnextchar[\@EQ@dfrac\@EQ@dfrac@}}{}
       \def\@EQ@dfrac[#1]#2#3{{\displaystyle{\begingroup#2\endgroup\above#1#3}}}
       \def\@EQ@dfrac@#1#2{{\displaystyle{\begingroup#1\endgroup\over#2}}}
 
-      \providecommand{\tfrac}{\@ifnextchar[\@EQ@tfrac\@EQ@tfrac@}
+      \@ifundefined{tfrac}{\DeclareRobustCommand\tfrac{\@ifnextchar[\@EQ@tfrac\@EQ@tfrac@}}{}
       \def\@EQ@tfrac[#1]#2#3{{\textstyle{\begingroup#2\endgroup\above#1#3}}}
       \def\@EQ@tfrac@#1#2{{\textstyle{\begingroup#1\endgroup\over#2}}}
 
       \def\boxed#1{\fbox{$\displaystyle{#1}$}}
     }
-    \def\eqbox{\@ifnextchar(\@EQ@box{\@EQ@box(.25pt,3pt)}}
+    \DeclareRobustCommand\eqbox{\@ifnextchar(\@EQ@box{\@EQ@box(.25pt,3pt)}}
     \def\@EQ@box(#1,#2)#3{\fboxrule#1\fboxsep#2\fbox{$\displaystyle#3$}}
 
     \newcount\@EQ@DIFF@n\@EQ@DIFF@n=\z@
@@ -211,6 +211,9 @@
 %
     \def\@EQ@DIFF@bgroup#1{\@EQ@DIFF@eat{#1}}
     
+    % end of the list: compare the whole token list, not its first two
+    % tokens (\ifx#1\end failed on \ParDer[{xx}]{f})
+    \def\@EQ@DIFF@endmark{\end}
     \gdef\@EQ@DIFF@eat#1{%
         \let\@EQ@DIFF@tmpa\@empty
         \g@addto@macro\@EQ@DIFF@tmpa{#1}
@@ -229,16 +232,16 @@
            \global\let\@EQ@DIFF@oldx\@EQ@DIFF@tmpa
         \fi
         \global\advance\@EQ@DIFF@n by \@ne
-        \ifx#1\end\else\expandafter\@EQ@DIFF@parsea\fi
+        \ifx\@EQ@DIFF@tmpa\@EQ@DIFF@endmark\else\expandafter\@EQ@DIFF@parsea\fi
     }
 
     \easyvectorusesymbols
         
-    \newcommand{\SUM}{\@ifnextchar[\@SUM\@@SUM}
+    \newcommand{\SUM}{}\DeclareRobustCommand\SUM{\@ifnextchar[\@SUM\@@SUM}
     \def\@SUM[#1]#2#3{{\sum\limits_{#2}^{#3}\!\vphantom{\sum\limits_{#2}^{#3}}^{^{(#1)}}}}
     \def\@@SUM#1#2{\sum\limits_{#1}^{#2}}
     
-    \newcommand{\PROD}{\@ifnextchar[\@PROD\@@PROD}
+    \newcommand{\PROD}{}\DeclareRobustCommand\PROD{\@ifnextchar[\@PROD\@@PROD}
     \def\@PROD[#1]#2#3{{\prod\limits_{#2}^{#3}\!\vphantom{\prod\limits_{#2}^{#3}}^{^{(#1)}}}}
     \def\@@PROD#1#2{\prod\limits_{#1}^{#2}}
  
@@ -313,6 +316,9 @@
 \@easy@disable@space
 
 \def\@EQ@newreference#1{\@easy@glet(r@eq@#1){@empty}}
+% the .aux file must still compile once easyeqn is removed
+\AtBeginDocument{\if@filesw\immediate\write\@auxout
+  {\string\providecommand\string\@EQ@newreference[1]{}}\fi}
 \def\@EQ@addreference#1{\@bsphack\protected@write\@auxout{}{\string\@EQ@newreference{#1}}\@esphack}
 
 \DeclareRobustCommand\refeq[1]{\@EQ@addreference{#1}\@EQ@old@ref{#1}}

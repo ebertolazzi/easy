@@ -62,7 +62,7 @@
   \g@addto@macro\@TAB@preamble{\@killglue##\@killglue\crcr}
 }
 
-\def\TAB{\advance\@easy@level\@ne\@easy@ifnextchar({\@TAB}{\@TAB(@)}}
+\def\TAB{\@easy@newlevel\@easy@ifnextchar({\@TAB}{\@TAB(@)}}
 \def\@TAB(#1){
   \def\@TAB@split##1,##2,##3,##4\end{
     \@easy@xdef(@TAB@balance\romannumeral\@easy@level){##1}%

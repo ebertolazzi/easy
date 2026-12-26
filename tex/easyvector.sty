@@ -71,10 +71,28 @@
    \@ifnextchar[{\let\if@VET@scal\iftrue\@VET@indices#1}
                 {\let\if@VET@scal\iffalse\@VET@indices}}
   
+% \@VET@tokis{c}: \if@tempswa true when \@tempb is the character c with
+% catcode 11, 12 or active and defined (babel shorthands such as ; and !)
+\def\@VET@tokis#1{%
+  \begingroup
+    \lccode`\~=`#1\lccode`\A=`#1\lccode`\?=`#1\relax
+    \lowercase{\endgroup
+      \let\@VET@c@let=A\let\@VET@c@oth=?\def\@VET@c@act{~}}%
+  \@tempswafalse
+  \ifx\@tempb\@VET@c@let\@tempswatrue\fi
+  \ifx\@tempb\@VET@c@oth\@tempswatrue\fi
+  \expandafter\ifx\@VET@c@act\@undefined\else
+    \expandafter\ifx\expandafter\@tempb\@VET@c@act\@tempswatrue\fi
+  \fi}
+
 \def\@VET@parse@start{%
     \global\let\if@VET@scal\iffalse%
-    \@ifnextchar!{\@VET@test}{%
-        \@ifnextchar[{\global\let\if@VET@scal\iftrue\@VET@parsea}{\@VET@indices}}}
+    \futurelet\@tempb\@VET@parse@bang}
+\def\@VET@parse@bang{%
+    \@VET@tokis!%
+    \if@tempswa\expandafter\@VET@test\else\expandafter\@VET@parse@nobang\fi}
+\def\@VET@parse@nobang{%
+    \@ifnextchar[{\global\let\if@VET@scal\iftrue\@VET@parsea}{\@VET@indices}}
 
 \def\@VET@test#1{\@ifnextchar[\@VET@parsea{\@VET@indices#1}}
 
@@ -86,10 +104,9 @@
     \ifx]\@tempb\let\next\@VET@close\else%
     \ifx\bgroup\@tempb\let\next\@VET@bgroup\else%
     \ifnum\@VET@bracecnt=\tw@% can be morecommand
-       \ifx ,\@tempb\let\next\@VET@sep\else%
-       \ifx ;\@tempb\let\next\@VET@up\else%
-       \ifx\@VET@at\@tempb\let\next\@VET@dot\else%
-       \fi\fi\fi%
+       \@VET@tokis,\if@tempswa\let\next\@VET@sep\fi
+       \@VET@tokis;\if@tempswa\let\next\@VET@up\fi
+       \@VET@tokis{@}\if@tempswa\let\next\@VET@dot\fi
     \fi%
     \fi\fi\fi%
     \next}%

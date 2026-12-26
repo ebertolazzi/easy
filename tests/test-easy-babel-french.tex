@@ -1,0 +1,12 @@
+% babel-french makes : ; ! active: rule specs and vector indices must still work
+\documentclass{article}
+\usepackage[french]{babel}
+\usepackage{easytable,easymat}
+\usepackage{easyvector}
+\newvector(a)[av]
+\begin{document}
+\setbox0\hbox{\begin{TAB}{c:c}{c;c}a&b\\c&d\end{TAB}}
+\setbox1\hbox{$\begin{MAT}{c:c}a&b\\:c&d\\\end{MAT}$}
+\setbox2\hbox{$\av[i;j] \av![1]$}
+\typeout{TEST easy-babel-french PASS}
+\end{document}

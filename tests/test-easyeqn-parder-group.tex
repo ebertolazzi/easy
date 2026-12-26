@@ -1,0 +1,8 @@
+% a braced variable whose first two tokens are equal ({xx}) used to call \end
+\documentclass{article}
+\usepackage[math]{easyeqn}
+\begin{document}
+\setbox0\hbox{$\ParDer[{xx}]{f}$}
+\setbox1\hbox{$\ParDer[{\alpha\alpha}y]{f}$}
+\typeout{TEST easyeqn-parder-group PASS}
+\end{document}

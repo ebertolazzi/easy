@@ -1,0 +1,23 @@
+% the .aux file defines \@EQ@newreference itself, so that it still
+% compiles once easyeqn is removed from the document
+\documentclass{article}
+\usepackage{easyeqn}
+\makeatletter
+\newread\auxin
+\def\result{FAIL}
+\edef\target{\detokenize{\providecommand\@EQ@newreference[1]{}}}
+\IfFileExists{\jobname.aux}{%
+  \openin\auxin=\jobname.aux
+  \loop\unless\ifeof\auxin
+    \read\auxin to\line
+    \edef\line{\detokenize\expandafter{\line}}%
+    \expandafter\expandafter\expandafter\in@\expandafter\expandafter\expandafter
+      {\expandafter\target\expandafter}\expandafter{\line}%
+    \ifin@\def\result{PASS}\fi
+  \repeat
+  \closein\auxin}{}
+\makeatother
+\begin{document}
+\begin{EQ}\label{a} x \end{EQ} see \eqref{a}
+\typeout{TEST easyeqn-aux \result}
+\end{document}

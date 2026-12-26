@@ -58,7 +58,7 @@
 }
 
 \def\BMAT{%
-\advance\@easy@level\@ne\@easy@ifnextchar({\@BMAT}{\@BMAT(@)}}
+\@easy@newlevel\@easy@ifnextchar({\@BMAT}{\@BMAT(@)}}
 \def\@BMAT(#1){
   \def\@bmat@split##1,##2,##3,##4\end{
     \@easy@xdef(@bmat@balance\romannumeral\@easy@level){##1}%

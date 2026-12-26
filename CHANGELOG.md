@@ -1,5 +1,37 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **easy**: dotted, dashed and dot-dashed rules are drawn with
+  `\xleaders`: the pieces are spread evenly over the whole length and the
+  line ends with a full piece instead of a solid stub. The cost no longer
+  grows with the square of the number of dashes (a table with many dashed
+  rules compiles about twice as fast). The output changes slightly.
+
+### Fixed
+
+- **easy** (easytable, easybmat, easymat): an `@` typed in the document
+  in a column/row specification (e.g. `{c@c|c}`) broke the parsing: the
+  package compared it, with `\ifx`, to an `@` of catcode 11. Characters
+  are now recognized as letter, other or active (babel shorthands).
+- **easy**: an unrecognized character in a specification left the rest of
+  it in the input (a cascade of errors); it is now reported with a warning
+  and skipped. Spaces in the specification are ignored.
+- **easy**: nesting more than eight `BMAT`/`TAB`/`MAT` failed; the boxes
+  for deeper levels are now allocated on demand.
+- **easy**, **easymat**, **easyvector**: with babel shorthands (e.g.
+  `french`, where `:` `;` `!` are active) the rule characters and the
+  vector syntax (`;`, `!`) were not recognized.
+- **easyeqn** (`math`, without amsmath): `\frac`, `\dfrac`, `\tfrac`,
+  `\SUM`, `\PROD`, `\eqbox`, `\ParDer`, `\TotDer` were fragile and broke
+  in moving arguments (section titles with a table of contents).
+- **easyeqn** (`math`): `\ParDer[{xx}]{f}` called `\end` (the end test
+  compared the first two tokens of the group).
+- **easyeqn**: the `.aux` file now declares `\@EQ@newreference` itself,
+  so a document still compiles after easyeqn is removed.
+
 ## 6.0 — 2026-12-26
 
 Packages: easy v2.3, easyeqn v2.0, easymat v0.6, easybmat v1.2,
