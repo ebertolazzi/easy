@@ -430,44 +430,110 @@ def ctan_form
   }
 end
 
-# POST the form and the archive to CTAN_API/<action>; returns [http code, messages]
-def ctan_post(action)
-  require 'json'
+require 'json'
+
+# Hints for the messages of the CTAN submission API (https://ctan.org/help/submit)
+CTAN_HINTS = {
+  /currently not possible/i            => 'the CTAN upload service is down (server side, not a problem of the package); see https://ctan.org/upload and retry later',
+  /Version already exists/i            => 'this version is already on CTAN: give the release a new number (README.md, CHANGELOG.md, ctan/SUBMISSION.md)',
+  /Updating non-existent package/i     => "update=true but CTAN has no package \"#{CTAN_NAME}\": check the name",
+  /Package already exists/i            => 'update=false but the package exists: the upload must be an update',
+  /Missing README/i                    => "README.md must be at the top level of #{CTAN_NAME}/ in the zip",
+  /Missing PDF documentation/i         => 'the PDF manuals are missing from the zip: run `rake pdf` and `rake ctan`',
+  /Remainder found/i                   => 'the zip contains generated or version-control files: see the file named in the message',
+  /top level director/i                => "the zip must contain only #{CTAN_NAME}/ (and #{CTAN_NAME}.tds.zip) at the top level",
+  /Empty directory/i                   => 'an empty directory is in the zip',
+  /Illegal path in TDS|Empty TDS archive/i => "problem in #{CTAN_NAME}.tds.zip: see `ctan_tds_path` in the Rakefile",
+  /URL is not reachable/i              => 'a URL field (home, bugtracker, repository) cannot be reached by CTAN',
+  /Field too long|Empty field|Missing field/i => 'fix the field in ctan/SUBMISSION.md or in `ctan_form` (Rakefile)',
+  /Topic not found/i                   => 'topic keys: https://www.ctan.org/json/3.0/topics',
+  /CTAN path/i                         => "check ctanPath (the current one is shown at #{CTAN_PKG_JSON})"
+}.freeze
+
+CTAN_HTTP = {
+  200 => 'request accepted',
+  404 => 'invalid request (API version or method)',
+  409 => 'CTAN refused the request: see the messages above',
+  500 => 'internal error of the CTAN server: retry later'
+}.freeze
+
+# run curl; returns [http code, body] or aborts with a readable network error
+def ctan_curl(url, *args, timeout: 300)
   require 'open3'
-  abort "#{CTAN_UPLOAD} not found: run `rake ctan` first".red unless File.file?(CTAN_UPLOAD)
-  args = ['curl', '-sS', '-o', '-', '-w', "\n%{http_code}"]
-  ctan_form.each { |k, v| Array(v).each { |x| args += ['--form-string', "#{k}=#{x}"] } }
-  args += ['-F', "file=@#{CTAN_UPLOAD};type=application/zip", "#{CTAN_API}/#{action}"]
-  out, err, st = Open3.capture3(*args)
-  abort "curl failed: #{err}".red unless st.success?
-  body, _, code = out.rpartition("\n")
-  messages = begin
-    JSON.parse(body)
-  rescue JSON::ParserError
-    [['ERROR', body.strip[0, 500]]]
+  out, err, st = Open3.capture3('curl', '-sS', '--max-time', timeout.to_s, '-o', '-', '-w', "\n%{http_code}", *args, url)
+  unless st.success?
+    reason = { 6 => 'host not found (DNS / no network?)', 7 => 'connection refused', 28 => "timeout after #{timeout}s",
+               35 => 'TLS handshake failed', 60 => 'TLS certificate problem' }[st.exitstatus]
+    abort "Network error contacting #{url}: #{reason || "curl exit #{st.exitstatus}"}\n  #{err.strip}".red
   end
-  [code.to_i, Array(messages)]
+  body, _, code = out.rpartition("\n")
+  [code.to_i, body]
 end
 
+def ctan_parse(body)
+  require 'json'
+  Array(JSON.parse(body))
+rescue JSON::ParserError
+  [['ERROR', "unexpected answer (not JSON): #{body.gsub(/<[^>]+>/, ' ').squeeze(" \n").strip[0, 300]}"]]
+end
+
+# Is the submission service up? Asks the light `fields` endpoint, so the
+# archive is not sent when CTAN is down. Returns nil if up, else a reason.
+def ctan_service_down
+  code, body = ctan_curl("#{CTAN_API}/fields", '-X', 'POST', timeout: 30)
+  return nil if code == 200
+  msgs = ctan_parse(body).map { |_, *t| t.join(' ') }.join('; ')
+  notice = begin
+    _, page = ctan_curl('https://ctan.org/upload', timeout: 30)
+    page[/The CTAN Upload Service is[^<]*/].to_s.strip
+  rescue SystemExit
+    ''
+  end
+  ["#{CTAN_API}/fields answered HTTP #{code}: #{msgs}", (notice.empty? ? nil : "https://ctan.org/upload says: \"#{notice}\"")].compact.join("\n  ")
+end
+
+# POST the form and the archive to CTAN_API/<action>; returns [http code, messages]
+def ctan_post(action)
+  abort "#{CTAN_UPLOAD} not found: run `rake ctan` first".red unless File.file?(CTAN_UPLOAD)
+  form = ctan_form
+  args = []
+  form.each { |k, v| Array(v).each { |x| args += ['--form-string', "#{k}=#{x}"] } }
+  args += ['-F', "file=@#{CTAN_UPLOAD};type=application/zip"]
+  code, body = ctan_curl("#{CTAN_API}/#{action}", *args)
+  [code, ctan_parse(body)]
+end
+
+def ctan_summary
+  require 'digest'
+  f = ctan_form
+  puts "  package   #{f['pkg']} #{f['version']} (update=#{f['update']}, ctanPath=#{f['ctanPath']})"
+  puts "  archive   #{CTAN_UPLOAD} (#{(File.size(CTAN_UPLOAD) / 1024.0).round} KiB, sha256 #{Digest::SHA256.file(CTAN_UPLOAD).hexdigest[0, 16]}...)"
+  puts "  uploader  #{f['uploader']} <#{f['email']}>, license #{f['license']}, topics #{f['topic'].join(', ')}"
+  puts "  texts     summary #{f['summary'].size}, description #{f['description'].size}, " \
+       "announcement #{f['announcement'].size}, note #{f['note'].size} characters"
+end
+
+# print the messages with hints; true when the request succeeded
 def ctan_report(code, messages)
+  counts = Hash.new(0)
   messages.each do |level, *text|
-    line = "#{level}: #{text.join(' ')}"
+    counts[level] += 1
+    msg  = text.join(' ')
+    line = "  #{level}: #{msg}"
     puts(level == 'ERROR' ? line.red : level == 'WARNING' ? line.yellow : line)
+    hint = CTAN_HINTS.find { |re, _| msg =~ re }&.last
+    puts "    -> #{hint}" if hint && level != 'INFO'
   end
-  puts "HTTP #{code}"
-  if messages.any? { |_, *t| t.join(' ') =~ /currently not possible/i }
-    puts 'CTAN is not accepting submissions at the moment (server side, not a problem of the package): retry later.'.yellow
-  end
-  code == 200 && messages.none? { |level, *| level == 'ERROR' }
+  puts "  HTTP #{code} (#{CTAN_HTTP.fetch(code, 'unexpected status')}); " \
+       "#{counts['ERROR']} errors, #{counts['WARNING']} warnings, #{counts['INFO']} info"
+  code == 200 && counts['ERROR'].zero?
 end
 
 # version currently on CTAN (nil if it cannot be read)
 def ctan_current_version
-  require 'json'
-  require 'open3'
-  out, _, st = Open3.capture3('curl', '-sS', '--max-time', '30', CTAN_PKG_JSON)
-  st.success? ? JSON.parse(out).dig('version', 'number') : nil
-rescue JSON::ParserError
+  code, body = ctan_curl(CTAN_PKG_JSON, timeout: 30)
+  code == 200 ? JSON.parse(body).dig('version', 'number') : nil
+rescue JSON::ParserError, SystemExit
   nil
 end
 
@@ -478,15 +544,22 @@ def ctan_already_uploaded
     return "release #{version} was already uploaded from here (#{File.read(CTAN_STAMP).strip.tr("\n", ', ')})"
   end
   current = ctan_current_version
+  puts "CTAN has #{CTAN_NAME} #{current || '(version not readable)'}; this release is #{version}"
   return "release #{version} is already on CTAN (#{CTAN_PKG_JSON})" if current && current.split.first == version
   nil
 end
 
 desc 'validate build_ctan/easy.zip with the CTAN submission API (nothing is uploaded)'
 task :ctan_validate do
-  puts "Validating #{CTAN_UPLOAD} (#{ctan_form['version']}) at #{CTAN_API}/validate".yellow
+  abort "#{CTAN_UPLOAD} not found: run `rake ctan` first".red unless File.file?(CTAN_UPLOAD)
+  puts "CTAN validation (#{CTAN_API}/validate, nothing is uploaded)".yellow
+  ctan_summary
+  if (down = ctan_service_down)
+    abort "CTAN submission service not available, archive not sent:\n  #{down}\n" \
+          "Not a problem of the package: retry later (the local checks of `rake validation` still apply).".yellow
+  end
   ok = ctan_report(*ctan_post('validate'))
-  abort 'CTAN validation failed'.red unless ok
+  abort 'CTAN validation failed: fix the errors above, `rake ctan`, then retry'.red unless ok
   puts 'CTAN validation passed'.green
 end
 
@@ -502,11 +575,13 @@ task :upload_to_ctan do
     answer = $stdin.gets.to_s.strip
     abort 'Upload cancelled'.yellow unless answer == 'yes'
   end
+  puts "Uploading to #{CTAN_API}/upload".yellow
   code, messages = ctan_post('upload')
   ok = ctan_report(code, messages)
-  abort 'CTAN upload failed'.red unless ok && messages.any? { |_, *t| t.join(' ') =~ /Upload succeeded/ }
+  abort 'CTAN upload failed: nothing was submitted; fix the errors above and retry'.red unless ok && messages.any? { |_, *t| t.join(' ') =~ /Upload succeeded/ }
   File.write(CTAN_STAMP, "version: #{ctan_form['version']}\nuploaded: #{Time.now.utc.strftime('%Y-%m-%d %H:%M UTC')}\n")
-  puts "Uploaded. Stamp written to #{CTAN_STAMP}: commit it, so that the upload is not repeated.".green
+  puts "Uploaded: CTAN sends a confirmation e-mail to #{ctan_form['email']}.".green
+  puts "Stamp written to #{CTAN_STAMP}: commit it, so that the upload is not repeated.".green
 end
 
 desc 'check everything before a commit: tests, manuals, CTAN rules (ONLINE=yes: also build the zip and validate it at CTAN)'
