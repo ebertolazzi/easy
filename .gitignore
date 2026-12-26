@@ -1,5 +1,17 @@
+# LaTeX auxiliary files
 *.aux
-*.aux
-*.gz
-*.toc
 *.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.gz
+# build directories
+/tests/build/
+/doc_generate/build/
+/doc_generate/_generated/
+# macOS
+.DS_Store
+/build_ctan/
+# Python
+__pycache__/

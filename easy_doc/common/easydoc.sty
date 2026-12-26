@@ -1,0 +1,246 @@
+%%% ====================================================================
+%%%  easydoc.sty -- layout and helper macros of the EASY manuals
+%%%  (formerly mydoc.sty + mydoc.tex; the latex2html parts are in legacy/)
+%%%
+%%%  v 3.0  colored layout: palette, title block, boxed examples with
+%%%         syntax highlighting (listings + tcolorbox), hyperref, microtype.
+%%%         pdfLaTeX only, no shell escape.
+%%%
+%%%  The example files (examples/*.tex) are typeset by `rake examples`
+%%%  with their own preamble: they must never use macros of this file.
+%%%
+%%%  Copyright (C) 1999-2026 Enrico Bertolazzi, LPPL 1.3c or later
+%%% ====================================================================
+\NeedsTeXFormat{LaTeX2e}[2020/10/01]
+\ProvidesPackage{easydoc}[2026/12/26 v3.0 layout of the EASY manuals]
+
+%%% ---------------------------------------------------------------------
+%%% fonts and page
+%%% ---------------------------------------------------------------------
+\RequirePackage[english]{babel}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{XCharter}                       % text: Charter; math stays Computer Modern
+\RequirePackage[scale=0.95]{sourcesans}      % sans serif: headings, labels
+\RequirePackage[scale=0.88]{sourcecodepro}      % monospace: code
+\RequirePackage{amssymb}
+\RequirePackage[a4paper,top=2.7cm,bottom=2.5cm,left=2.5cm,right=2.5cm,
+                headheight=15pt,headsep=0.7cm]{geometry}
+\RequirePackage{microtype}
+\RequirePackage{enumitem}
+
+\parindent0pt\relax
+\setlength{\emergencystretch}{3em}% long \cmdname words cannot be hyphenated
+\parskip0.4\baselineskip plus 2pt\relax
+
+%%% ---------------------------------------------------------------------
+%%% palette (the same as the web site)
+%%% ---------------------------------------------------------------------
+\RequirePackage[table]{xcolor}
+\definecolor{easyblue}{HTML}{1F5FA8}      % primary
+\definecolor{easyorange}{HTML}{E8590C}    % accent
+\definecolor{easygreen}{HTML}{2B8A3E}     % math in the listings
+\definecolor{easygray}{HTML}{6B7280}      % comments, secondary text
+\definecolor{easypaper}{HTML}{F4F8FC}     % background of the code
+\definecolor{easyrule}{HTML}{B7CBE3}      % rules of the tables
+
+%%% ---------------------------------------------------------------------
+%%% PDF links and metadata
+%%% ---------------------------------------------------------------------
+%%% hyperref is loaded at the end of the file, after the EASY packages
+%%% (\eqref of easyeqn is set up at \begin{document}).
+
+%%% ---------------------------------------------------------------------
+%%% semantic macros
+%%% ---------------------------------------------------------------------
+\RequirePackage{url}
+\RequirePackage{fancyvrb}
+
+\newcommand{\package}[1]{\texorpdfstring{\textsc{\bfseries\color{easyblue}#1}}{#1}}
+\newcommand{\envname}[1]{\texorpdfstring{\textsf{\bfseries\color{easyblue}#1}}{#1}}
+\newcommand{\cmdname}[1]{\texorpdfstring{\texttt{\color{easyorange}\char`\\#1}}{\textbackslash #1}}
+
+\newcommand{\URL}{\begingroup\urlstyle{sf}\Url}
+\newcommand{\Email}[1]{\href{mailto:#1}{\texttt{\nolinkurl{#1}}}}
+
+\author{Enrico Bertolazzi\\[1ex]
+  University of Trento\\[0.5ex]
+  \Email{enrico.bertolazzi@unitn.it}}
+
+%%% \verb in the code color (a saved \verb: works also in arguments)
+\renewcommand{\verb}{\SaveVerb[aftersave=\textcolor{easyorange}{\UseVerb{verb}}]{verb}}
+
+%%% lists
+\newenvironment{desc}
+  {\begin{description}[font=\sffamily\bfseries\color{easyblue},
+                       style=standard,itemsep=0.3ex,topsep=0.4ex]}
+  {\end{description}}
+\newenvironment{dotlist}
+  {\begin{itemize}[label=\textcolor{easyorange}{\small$\blacksquare$},
+                   itemsep=0.3ex,topsep=0.4ex]}
+  {\end{itemize}}
+
+%%% tables: colored rules, a little air
+\arrayrulecolor{easyrule}
+\renewcommand{\arraystretch}{1.25}
+
+%%% ---------------------------------------------------------------------
+%%% sections
+%%% ---------------------------------------------------------------------
+\RequirePackage{titlesec}
+\titleformat{\section}
+  {\sffamily\bfseries\LARGE\color{easyblue}}
+  {\color{easyorange}\thesection}{0.6em}{}
+  [{\vspace{-0.4ex}\color{easyrule}\titlerule[0.8pt]}]
+\titleformat{\subsection}
+  {\sffamily\bfseries\Large\color{easyblue}}
+  {\color{easyorange}\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{3.2ex plus 1ex minus .3ex}{1.6ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{2.6ex plus .8ex minus .3ex}{1ex plus .2ex}
+
+%%% ---------------------------------------------------------------------
+%%% headers and footers
+%%% ---------------------------------------------------------------------
+\RequirePackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{{\color{easyblue}%
+  \hrule width\headwidth height\headrulewidth}}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{fpage}{%
+  \fancyhf{}%
+  \fancyhead[L]{\sffamily\bfseries\small\color{easyblue}\rightmark}%
+  \fancyhead[R]{\sffamily\small\color{easygray}The EASY macros}%
+  \fancyfoot[C]{\sffamily\small\color{easygray}\thepage}%
+}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\sffamily\small\color{easygray}\thepage}%
+}
+
+%%% ---------------------------------------------------------------------
+%%% title block and abstract
+%%% ---------------------------------------------------------------------
+\RequirePackage[skins,breakable]{tcolorbox}
+
+\renewcommand{\maketitle}{%
+  \begingroup
+  \thispagestyle{plain}%
+  \renewcommand{\package}[1]{\textsc{\bfseries ##1}}% white on the band
+  \begin{tcolorbox}[enhanced,colback=easyblue,colframe=easyblue,coltext=white,
+      boxrule=0pt,arc=4pt,left=16pt,right=16pt,top=18pt,bottom=14pt,
+      borderline south={4pt}{0pt}{easyorange}]
+    {\raggedright\sffamily\bfseries\fontsize{25}{30}\selectfont\@title\par}%
+    \vskip 1.2ex
+    {\sffamily\large\@date\par}%
+  \end{tcolorbox}
+  \vskip 1.5ex
+  {\centering\color{easygray}\large\@author\par}%
+  \vskip 2ex
+  \endgroup}
+
+\newtcolorbox{easyabstract}{enhanced,breakable,sharp corners,
+  colback=easypaper,colframe=easypaper,boxrule=0pt,
+  borderline west={3pt}{0pt}{easyorange},
+  left=12pt,right=10pt,top=6pt,bottom=6pt,
+  before upper={{\sffamily\bfseries\color{easyblue}Abstract}\par\smallskip}}
+\renewenvironment{abstract}{\begin{easyabstract}}{\end{easyabstract}}
+
+%%% ---------------------------------------------------------------------
+%%% code listings (LaTeX syntax highlighting)
+%%% ---------------------------------------------------------------------
+\RequirePackage{listings}
+\lstdefinestyle{easycode}{%
+  language=[LaTeX]TeX,
+  basicstyle=\ttfamily\small,
+  texcsstyle=*\color{easyblue},
+  commentstyle=\color{easygray}\itshape,
+  moredelim=*[s][\color{easygreen}]{\$}{\$},
+  alsoletter={@},
+  literate={`}{{\char96}}1 {'}{{\char39}}1,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=2,
+  columns=fullflexible,
+  breaklines=true,
+  breakatwhitespace=true,
+  postbreak=\mbox{\textcolor{easyorange}{\small$\hookrightarrow$}\space},
+  aboveskip=0pt,belowskip=0pt}
+\lstdefinestyle{easyverbatim}{style=easycode,
+  frame=leftline,framerule=2.5pt,rulecolor=\color{easyrule},
+  framesep=8pt,framexleftmargin=8pt,xleftmargin=12pt,xrightmargin=2pt,
+  backgroundcolor=\color{easypaper},
+  aboveskip=0.6\baselineskip,belowskip=0.4\baselineskip}
+\lstset{style=easycode}
+
+%%% the manuals use plain `verbatim': make it colored and highlighted
+\let\verbatim\undefined \let\endverbatim\undefined \let\verbatim@\undefined
+\lstnewenvironment{verbatim}{\lstset{style=easyverbatim}}{}
+
+%%% ---------------------------------------------------------------------
+%%% examples: the source code and, for \EXAMPLE*, its output.
+%%% The example files are in examples/ (found through TEXINPUTS, see
+%%% ../latexmkrc).
+%%% ---------------------------------------------------------------------
+\newdimen\MINISIZE
+
+\newcommand{\VRB}[1]{%
+  \par
+  \lstinputlisting[style=easyverbatim]{#1}%
+  \par}
+
+\newcommand{\FRAMEVRB}[1]{%
+  \par\medskip
+  \begin{tcolorbox}[enhanced,breakable,colback=easypaper,colframe=easyblue,
+      boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=2pt,bottom=2pt]
+    \lstinputlisting[style=easycode]{#1}%
+  \end{tcolorbox}\par}
+
+\newcommand{\FRAMECODE}[1]{%
+  \par\medskip
+  \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=easyorange,
+      boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+      before upper={{\sffamily\bfseries\scriptsize\color{easyorange}%
+         OUTPUT}\par\smallskip}]
+    \input{#1}%
+  \end{tcolorbox}\par}
+
+\newcommand{\EXAMPLEA}[1]{%
+  \par\medskip
+  \begin{tcolorbox}[enhanced,breakable,colback=easypaper,colframe=easyblue,
+      colbacklower=white,boxrule=0.6pt,arc=3pt,
+      left=6pt,right=6pt,top=3pt,bottom=4pt,
+      fonttitle=\sffamily\bfseries\small,coltitle=white,colbacktitle=easyblue,
+      toptitle=2pt,bottomtitle=2pt,
+      title={Example\hfill{\ttfamily\normalfont\footnotesize #1.tex}},
+      lower separated=true,
+      before lower={{\sffamily\bfseries\scriptsize\color{easyorange}%
+         OUTPUT}\par\smallskip}]
+    \lstinputlisting[style=easycode]{#1.tex}%
+    \tcblower
+    \input{#1.tex}%
+  \end{tcolorbox}\par}
+
+\newcommand{\EXAMPLE}[1]{\EXAMPLEA{#1}}
+\let\EXAMPLESPLIT\EXAMPLE
+
+%%% ---------------------------------------------------------------------
+%%% the packages documented by the manuals
+%%% ---------------------------------------------------------------------
+\RequirePackage{easymat}
+\RequirePackage{easybmat}
+\RequirePackage[definevectors]{easyvector}
+\RequirePackage[math]{easyeqn}
+
+%%% ---------------------------------------------------------------------
+%%% hyperref (last), PDF metadata
+%%% ---------------------------------------------------------------------
+\RequirePackage[colorlinks,linkcolor=easyblue,urlcolor=easyorange,
+  citecolor=easygreen,bookmarksnumbered,unicode,pdfcreator={pdfLaTeX},
+  pdfauthor={Enrico Bertolazzi}]{hyperref}
+\AtBeginDocument{%
+  \hypersetup{pdftitle={\@title},
+    pdfsubject={Documentation of the EASY macros (LaTeX)},
+    pdfkeywords={LaTeX, EASY macros, manual}}}
+
+\endinput

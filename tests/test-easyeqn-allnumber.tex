@@ -1,0 +1,11 @@
+% with allnumber every equation is numbered, labelled or not
+\documentclass{article}
+\usepackage[allnumber]{easyeqn}
+\begin{document}
+\begin{EQ} a \end{EQ}
+\begin{EQ}\label{x} b \end{EQ}
+\begin{EQ} c \end{EQ}
+\begin{EQA}[rcl] d&=&e \\ f&=&g\label{y} \\ h&=&i \end{EQA}
+\begin{EQ} j \end{EQ}
+\typeout{TEST easyeqn-allnumber \ifnum\value{equation}=7 PASS\else FAIL (\theequation)\fi}
+\end{document}

@@ -1,0 +1,114 @@
+%%% ====================================================================
+%%%  easybmat.sty -- block matrices
+%%%
+%%%  Author:  Enrico Bertolazzi, University of Trento
+%%%  E-mail:  enrico.bertolazzi@unitn.it
+%%%
+%%%  Copyright (C) 1999-2026 Enrico Bertolazzi
+%%%
+%%%  This work may be distributed and/or modified under the conditions
+%%%  of the LaTeX Project Public License, either version 1.3c of this
+%%%  license or (at your option) any later version.  The latest version
+%%%  of this license is in https://www.latex-project.org/lppl.txt
+%%% ====================================================================
+%%%
+%%% v 1.0 13-JUN-2001 changed \@roman with \romannumeral (thanks to Claudio Beccari) 
+%%% v 1.1 18-AUG-2010 fixed a bug in \addpath when used recursively
+%%% v 1.2 26-DEC-2026 modern package header, fixed the test on empty paths
+\NeedsTeXFormat{LaTeX2e}[2020/10/01]
+\ProvidesPackage{easybmat}[2026/12/26 v1.2 block matrices]
+\RequirePackage{easy}
+
+\DeclareOption{thinlines}{%
+  \@bmat@size@rule=.7pt\relax
+  \@bmat@size@dash=.5pt\relax
+}
+
+\DeclareOption{thicklines}{%
+  \@bmat@size@rule=1.5pt\relax
+  \@bmat@size@dash=1.2pt\relax
+}
+
+\newdimen\@bmat@size@rule\@bmat@size@rule=1pt\relax
+\newdimen\@bmat@size@dash\@bmat@size@dash=.7pt\relax
+
+\ProcessOptions
+
+\@easy@disable@space
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\def\@bmat@addcol{\g@addto@macro\@bmat@preamble{$\displaystyle{##}$&}}
+\def\@bmat@make@preamble{%
+  \@easy@let(@easy@align){@easy@col@align\romannumeral\@easy@level}%
+  \@easy@let(@easy@rules){@easy@col@rules\romannumeral\@easy@level}%
+  \gdef\@bmat@preamble{%
+    \vbox\bgroup\lineskip\z@skip%
+                \tabskip\z@skip%
+                \baselineskip\z@skip%
+                \everycr{}\halign\bgroup}%
+  \@easy@rotate\@easy@align%
+  \loop%
+    \@easy@rotate\@easy@align%
+    \edef\@tempa{\@easy@firstchar\@easy@align}%
+  \expandafter\ifx\@tempa`\relax\else%
+    \@bmat@addcol%
+  \repeat%
+  \g@addto@macro\@bmat@preamble{$\displaystyle{##}$\crcr}
+}
+
+\def\BMAT{%
+\advance\@easy@level\@ne\@easy@ifnextchar({\@BMAT}{\@BMAT(@)}}
+\def\@BMAT(#1){
+  \def\@bmat@split##1,##2,##3,##4\end{
+    \@easy@xdef(@bmat@balance\romannumeral\@easy@level){##1}%
+    \@easy@set@dim(@easy@minx\romannumeral\@easy@level){##2}
+    \@easy@set@dim(@easy@miny\romannumeral\@easy@level){##3}
+  }
+  \expandafter\@bmat@split#1,\z@,\z@, \end
+  \@@BMAT}
+  
+\def\@@BMAT{\@easy@ifnextchar[{\@@@BMAT}{\@@@BMAT[2pt]}}
+
+\def\@@@BMAT[#1]#2#3{
+  \def\@bmat@split##1,##2,##3,##4\end{
+    \@easy@xdef(@bmat@spread\romannumeral\@easy@level){##1}%
+    \@easy@set@dim(@easy@maxx\romannumeral\@easy@level){##2}%
+    \@easy@set@dim(@easy@maxy\romannumeral\@easy@level){##3}
+  }
+  \expandafter\@bmat@split#1,\z@,\z@, \end
+  \@easy@parse@cols{#2}
+  \@easy@parse@rows{#3}%
+  \@bmat@make@preamble%
+  \def\\{\crcr}%
+  %\global\let\@easy@path\@empty%
+  \@easy@glet(@easy@path\romannumeral\@easy@level){@empty}%
+  \setbox\@nameuse{@easy@box\romannumeral\@easy@level}\@bmat@preamble%
+}
+\def\endBMAT{%
+  \crcr\egroup\egroup%
+  \@easy@pop@parameters
+  %
+  \@easy@glet(@easy@balance){@bmat@balance\romannumeral\@easy@level}%
+  \@easy@glet(@easy@spread) {@bmat@spread\romannumeral\@easy@level}%
+  %
+  \global\let\@easy@size@dash\@bmat@size@dash
+  \global\let\@easy@size@rule\@bmat@size@rule
+  %
+  \@easy@evaldim%
+%     \typeout{Easybmat [row:\the\@easy@nrow,col:\the\@easy@ncol]}
+  \@easy@balance@row@col%
+  \@easy@buildbox%  
+  \@easy@vlines%
+  \@easy@hlines%
+  \vcenter{\hbox{\rlap{\box\@ne}
+	   \rlap{\box\tw@}
+	   \expandafter\ifx\csname @easy@path\romannumeral\@easy@level\endcsname\@empty\else\@easy@dopath\rlap{\box\thr@@}\fi
+	   \box\@easy@mainbox}}%
+  \advance\@easy@level\m@ne%
+}
+
+\@easy@enable@space
+
+\endinput
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

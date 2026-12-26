@@ -1,0 +1,1170 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>easyeqn &#8212; EASY macros</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=44feefba" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=d97896ee"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'easyeqn';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/logo.png"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="easymat" href="easymat.html" />
+    <link rel="prev" title="EASY macros" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="5.3" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="EASY macros - home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="EASY macros - home"/>
+  
+  
+    <p class="title logo__title">EASY macros</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    easyeqn
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easymat.html">
+    easymat
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easybmat.html">
+    easybmat
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easytable.html">
+    easytable
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easyvector.html">
+    easyvector
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easybib.html">
+    easybib
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="compatibility.html">
+    Compatibility
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/easy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    easyeqn
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easymat.html">
+    easymat
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easybmat.html">
+    easybmat
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easytable.html">
+    easytable
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easyvector.html">
+    easyvector
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easybib.html">
+    easybib
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="compatibility.html">
+    Compatibility
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/easy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">easyeqn</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="easyeqn">
+<h1>easyeqn<a class="headerlink" href="#easyeqn" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">easyeqn</span></code> (v2.0, 2026/12/26) provides the equation environments <code class="docutils literal notranslate"><span class="pre">EQ</span></code> and
+<code class="docutils literal notranslate"><span class="pre">EQA</span></code>. Their columns are declared with an <code class="docutils literal notranslate"><span class="pre">array</span></code>-like specification
+(<code class="docutils literal notranslate"><span class="pre">l</span></code>, <code class="docutils literal notranslate"><span class="pre">r</span></code>, <code class="docutils literal notranslate"><span class="pre">c</span></code>), and the equation number can be replaced by any custom
+label. By default only the equations that are labelled <strong>and</strong> referenced
+get a number, so equations you never cite stay unnumbered. The option
+<code class="docutils literal notranslate"><span class="pre">math</span></code> adds macros for fractions, boxes, norms, partial and total
+derivatives, sums and products, and small arrays.</p>
+<p><a class="reference download internal" download="" href="_downloads/c36aff1e60a7bdc9426dabeb7ee16ed9/doceqn.pdf"><code class="xref download docutils literal notranslate"><span class="pre">PDF</span> <span class="pre">manual</span></code></a></p>
+<section id="loading">
+<h2>Loading<a class="headerlink" href="#loading" title="Link to this heading">#</a></h2>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\usepackage</span><span class="na">[allnumber,warning,fleqn,leqno,math]</span><span class="nb">{</span>easyeqn<span class="nb">}</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">allnumber</span></code></p></td>
+<td><p>Number every <code class="docutils literal notranslate"><span class="pre">EQ</span></code> and every row of <code class="docutils literal notranslate"><span class="pre">EQA</span></code>. Without it only the labelled <em>and</em> referenced equations, and those marked with <code class="docutils literal notranslate"><span class="pre">\yesnumber</span></code>, are numbered. With it a label that is never referenced still gets a number.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">warning</span></code></p></td>
+<td><p>At the end of the run, warn about each label that may not be referenced (with file name and line). For correct file names write <code class="docutils literal notranslate"><span class="pre">\input{file}</span></code> with braces.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fleqn</span></code></p></td>
+<td><p>Set the equations flush left (same as <code class="docutils literal notranslate"><span class="pre">\equationleft</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">leqno</span></code></p></td>
+<td><p>Put the equation numbers on the left.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">math</span></code></p></td>
+<td><p>Define the additional mathematical macros described <a class="reference internal" href="#macros-of-the-math-option">below</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">easyold</span></code></p></td>
+<td><p>Also define the obsolete environments <code class="docutils literal notranslate"><span class="pre">EQS</span></code>, <code class="docutils literal notranslate"><span class="pre">EQ*</span></code>, <code class="docutils literal notranslate"><span class="pre">EQS*</span></code> and <code class="docutils literal notranslate"><span class="pre">EQA*</span></code>, for old documents.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Numbering only the referenced equations works through the <code class="docutils literal notranslate"><span class="pre">.aux</span></code> file: a
+label is numbered once a <code class="docutils literal notranslate"><span class="pre">\eqref</span></code> or <code class="docutils literal notranslate"><span class="pre">\refeq</span></code> to it has been seen. A
+document may therefore need <strong>up to three LaTeX runs</strong> before the numbers
+and the references are stable (<code class="docutils literal notranslate"><span class="pre">latexmk</span></code> reruns automatically).</p>
+</div>
+</section>
+<section id="environments">
+<h2>Environments<a class="headerlink" href="#environments" title="Link to this heading">#</a></h2>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\begin</span><span class="nb">{</span>EQ<span class="nb">}</span>[cols]  ...  <span class="k">\end</span><span class="nb">{</span>EQ<span class="nb">}</span>    <span class="c">% default cols: c</span>
+<span class="k">\begin</span><span class="nb">{</span>EQA<span class="nb">}</span>[cols] ...  <span class="k">\end</span><span class="nb">{</span>EQA<span class="nb">}</span>   <span class="c">% default cols: rcl</span>
+</pre></div>
+</div>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">EQ</span></code></dt><dd><p>A display with one number for the whole block. Rows are separated by
+<code class="docutils literal notranslate"><span class="pre">\\</span></code>; the number is placed vertically according to <code class="docutils literal notranslate"><span class="pre">\eqlabeltop</span></code>,
+<code class="docutils literal notranslate"><span class="pre">\eqlabelbot</span></code> or <code class="docutils literal notranslate"><span class="pre">\eqlabelcenter</span></code> (the default).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">EQA</span></code></dt><dd><p>A display in which <strong>each row</strong> can have its own number, like
+<code class="docutils literal notranslate"><span class="pre">eqnarray</span></code> but with an arbitrary column specification.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">cols</span></code></dt><dd><p>The column specification: <code class="docutils literal notranslate"><span class="pre">l</span></code> (flush left), <code class="docutils literal notranslate"><span class="pre">r</span></code> (flush right),
+<code class="docutils literal notranslate"><span class="pre">c</span></code> (centred). Columns are separated by a small space; writing <code class="docutils literal notranslate"><span class="pre">.</span></code>
+between two letters removes that space, so that the two columns join.
+A wrong letter gives a warning and <code class="docutils literal notranslate"><span class="pre">c</span></code> is used instead.</p>
+</dd>
+</dl>
+<p>Inside both environments <code class="docutils literal notranslate"><span class="pre">\\[dim]</span></code> adds <code class="docutils literal notranslate"><span class="pre">dim</span></code> of extra space after a row.</p>
+</section>
+<section id="labels-and-references">
+<h2>Labels and references<a class="headerlink" href="#labels-and-references" title="Link to this heading">#</a></h2>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\label</span><span class="nb">{</span>name<span class="nb">}</span>            <span class="c">% number the equation if `name` is referenced</span>
+<span class="k">\label</span><span class="na">[text]</span>            <span class="c">% show `text` instead of the number</span>
+<span class="k">\label</span><span class="na">[text]</span><span class="nb">{</span>name<span class="nb">}</span>      <span class="c">% show `text`; \eqref{name} gives `text`</span>
+<span class="k">\label</span>(text)            <span class="c">% show `(text)`</span>
+<span class="k">\label</span>(text)<span class="nb">{</span>name<span class="nb">}</span>      <span class="c">% show `(text)`; \eqref{name} gives `(text)`</span>
+<span class="k">\yesnumber</span>              <span class="c">% number this equation (or row) anyway</span>
+<span class="k">\eqref</span><span class="nb">{</span>name<span class="nb">}</span>            <span class="c">% reference in parentheses: (3)</span>
+<span class="k">\refeq</span><span class="nb">{</span>name<span class="nb">}</span>            <span class="c">% reference without parentheses: 3</span>
+</pre></div>
+</div>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">\label{name}</span></code></dt><dd><p>Inside <code class="docutils literal notranslate"><span class="pre">EQ</span></code>/<code class="docutils literal notranslate"><span class="pre">EQA</span></code>, <code class="docutils literal notranslate"><span class="pre">\label</span></code> is the easyeqn label (the older name
+<code class="docutils literal notranslate"><span class="pre">\eqlabel</span></code> is still accepted). The equation gets a number only if
+<code class="docutils literal notranslate"><span class="pre">name</span></code> is referenced by <code class="docutils literal notranslate"><span class="pre">\eqref</span></code> or <code class="docutils literal notranslate"><span class="pre">\refeq</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">\label[text]</span></code>, <code class="docutils literal notranslate"><span class="pre">\label(text)</span></code></dt><dd><p>A custom label: it is always shown, it does not advance the equation
+counter, and an optional <code class="docutils literal notranslate"><span class="pre">{name}</span></code> refers to it. Inside <code class="docutils literal notranslate"><span class="pre">text</span></code> the
+character <code class="docutils literal notranslate"><span class="pre">~</span></code> stands for the current equation number (<code class="docutils literal notranslate"><span class="pre">\theequation</span></code>),
+which gives sub-numbers such as <code class="docutils literal notranslate"><span class="pre">(3.A)</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">\yesnumber</span></code></dt><dd><p>Steps the equation counter and numbers the current equation (or row of
+<code class="docutils literal notranslate"><span class="pre">EQA</span></code>) even if it is not referenced.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">\eqref</span></code>, <code class="docutils literal notranslate"><span class="pre">\refeq</span></code></dt><dd><p>Both mark the label as referenced. Use them, not <code class="docutils literal notranslate"><span class="pre">\ref</span></code>: a reference
+made with plain <code class="docutils literal notranslate"><span class="pre">\ref</span></code> does not make the equation numbered. <code class="docutils literal notranslate"><span class="pre">\eqref</span></code> is
+(re)defined at <code class="docutils literal notranslate"><span class="pre">\begin{document}</span></code>, so it is the easyeqn version whatever
+the loading order of <code class="docutils literal notranslate"><span class="pre">amsmath</span></code>.</p>
+</dd>
+</dl>
+</section>
+<section id="layout-commands">
+<h2>Layout commands<a class="headerlink" href="#layout-commands" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\equationcenter</span></code> / <code class="docutils literal notranslate"><span class="pre">\equationleft</span></code></p></td>
+<td><p>Centre the equations (default) / set them flush left.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">\eqleftmargin{dim}</span></code></p></td>
+<td><p>Left indentation of flush-left equations (default <code class="docutils literal notranslate"><span class="pre">\leftmargini</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\numberright</span></code> / <code class="docutils literal notranslate"><span class="pre">\numberleft</span></code></p></td>
+<td><p>Numbers on the right (default) / on the left.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">\eqlabeltop</span></code>, <code class="docutils literal notranslate"><span class="pre">\eqlabelbot</span></code>, <code class="docutils literal notranslate"><span class="pre">\eqlabelcenter</span></code></p></td>
+<td><p>Vertical position of the number of a multi-row <code class="docutils literal notranslate"><span class="pre">EQ</span></code> (default: centre).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\eqspacing{skip}</span></code></p></td>
+<td><p>Space above and below the display (default <code class="docutils literal notranslate"><span class="pre">12pt</span> <span class="pre">plus</span> <span class="pre">3pt</span> <span class="pre">minus</span> <span class="pre">3pt</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">\eqcolumnsep{dim}</span></code></p></td>
+<td><p>Space between columns (default <code class="docutils literal notranslate"><span class="pre">4pt</span></code>).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\eqrowsep{dim}</span></code></p></td>
+<td><p>Space between rows (default <code class="docutils literal notranslate"><span class="pre">7pt</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">\eqmulticol{n}{align}{body}</span></code></p></td>
+<td><p>Span <code class="docutils literal notranslate"><span class="pre">n</span></code> columns with <code class="docutils literal notranslate"><span class="pre">body</span></code>, aligned <code class="docutils literal notranslate"><span class="pre">l</span></code>, <code class="docutils literal notranslate"><span class="pre">r</span></code> or <code class="docutils literal notranslate"><span class="pre">c</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All these settings stay in effect until they are changed again; they are
+global, except <code class="docutils literal notranslate"><span class="pre">\eqlabeltop</span></code>, <code class="docutils literal notranslate"><span class="pre">\eqlabelbot</span></code> and <code class="docutils literal notranslate"><span class="pre">\eqlabelcenter</span></code>, which
+are local to the current group.</p>
+</section>
+<section id="macros-of-the-math-option">
+<h2>Macros of the <code class="docutils literal notranslate"><span class="pre">math</span></code> option<a class="headerlink" href="#macros-of-the-math-option" title="Link to this heading">#</a></h2>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\frac</span><span class="na">[thickness]</span><span class="nb">{</span>num<span class="nb">}{</span>den<span class="nb">}</span>   <span class="k">\dfrac</span><span class="nb">{</span>num<span class="nb">}{</span>den<span class="nb">}</span>   <span class="k">\tfrac</span><span class="nb">{</span>num<span class="nb">}{</span>den<span class="nb">}</span>
+<span class="k">\binom</span><span class="nb">{</span>n<span class="nb">}{</span>k<span class="nb">}</span>                 <span class="k">\boxed</span><span class="nb">{</span>expr<span class="nb">}</span>
+<span class="k">\eqbox</span><span class="nb">{</span>expr<span class="nb">}</span>                 <span class="k">\eqbox</span>(rule,sep)<span class="nb">{</span>expr<span class="nb">}</span>     <span class="c">% default (.25pt,3pt)</span>
+<span class="k">\abs</span><span class="nb">{</span>expr<span class="nb">}</span>                   <span class="k">\norm</span><span class="nb">{</span>expr<span class="nb">}</span>
+<span class="k">\ParDer</span><span class="na">[vars]</span><span class="nb">{</span>f<span class="nb">}</span>             <span class="k">\TotDer</span><span class="na">[vars]</span><span class="nb">{</span>f<span class="nb">}</span>
+<span class="k">\SUM</span><span class="nb">{</span>lower<span class="nb">}{</span>upper<span class="nb">}</span>           <span class="k">\SUM</span><span class="na">[label]</span><span class="nb">{</span>lower<span class="nb">}{</span>upper<span class="nb">}</span>
+<span class="k">\PROD</span><span class="nb">{</span>lower<span class="nb">}{</span>upper<span class="nb">}</span>          <span class="k">\PROD</span><span class="na">[label]</span><span class="nb">{</span>lower<span class="nb">}{</span>upper<span class="nb">}</span>
+<span class="k">\DIV</span><span class="nb">{</span>v<span class="nb">}</span>  <span class="k">\GRAD</span><span class="nb">{</span>f<span class="nb">}</span>  <span class="k">\LAPLA</span><span class="nb">{</span>f<span class="nb">}</span>  <span class="k">\ROTOR</span><span class="nb">{</span>v<span class="nb">}</span>  <span class="k">\CURL</span><span class="nb">{</span>v<span class="nb">}</span>
+<span class="k">\begin</span><span class="nb">{</span>ARRAY<span class="nb">}{</span>cols<span class="nb">}</span> ... <span class="k">\end</span><span class="nb">{</span>ARRAY<span class="nb">}</span>
+<span class="k">\begin</span><span class="nb">{</span>MATRIX<span class="nb">}</span> ... <span class="k">\end</span><span class="nb">{</span>MATRIX<span class="nb">}</span>
+</pre></div>
+</div>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">\frac</span></code>, <code class="docutils literal notranslate"><span class="pre">\dfrac</span></code>, <code class="docutils literal notranslate"><span class="pre">\tfrac</span></code>, <code class="docutils literal notranslate"><span class="pre">\binom</span></code>, <code class="docutils literal notranslate"><span class="pre">\boxed</span></code></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">amsmath</span></code> is loaded <strong>before</strong> <code class="docutils literal notranslate"><span class="pre">easyeqn</span></code>, its definitions are kept
+and easyeqn only adds the optional rule thickness <code class="docutils literal notranslate"><span class="pre">\frac[1pt]{a}{b}</span></code>.
+Otherwise easyeqn defines them: <code class="docutils literal notranslate"><span class="pre">\dfrac</span></code> is display style, <code class="docutils literal notranslate"><span class="pre">\tfrac</span></code> is
+text style, and both also accept <code class="docutils literal notranslate"><span class="pre">[thickness]</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">\eqbox(rule,sep){expr}</span></code></dt><dd><p>Frames <code class="docutils literal notranslate"><span class="pre">expr</span></code> (in display style) with a rule of width <code class="docutils literal notranslate"><span class="pre">rule</span></code> at
+distance <code class="docutils literal notranslate"><span class="pre">sep</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">\abs{expr}</span></code>, <code class="docutils literal notranslate"><span class="pre">\norm{expr}</span></code></dt><dd><p><span class="math notranslate nohighlight">\(|expr|\)</span> and <span class="math notranslate nohighlight">\(\|expr\|\)</span> with delimiters that grow (<code class="docutils literal notranslate"><span class="pre">\left</span></code>/<code class="docutils literal notranslate"><span class="pre">\right</span></code>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">\ParDer[vars]{f}</span></code>, <code class="docutils literal notranslate"><span class="pre">\TotDer[vars]{f}</span></code></dt><dd><p>Partial and total derivatives, as fractions or in the inline form
+(<code class="docutils literal notranslate"><span class="pre">\easyparderinline</span></code>, <code class="docutils literal notranslate"><span class="pre">\easytotderinline</span></code>), see
+<a class="reference internal" href="#partial-and-total-derivatives">below</a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">\SUM</span></code>, <code class="docutils literal notranslate"><span class="pre">\PROD</span></code></dt><dd><p>Sums and products with limits below and above; the optional argument is
+shown in parentheses at the top right, as in <span class="math notranslate nohighlight">\(\sum^{(10)}\)</span>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">\DIV</span></code>, <code class="docutils literal notranslate"><span class="pre">\GRAD</span></code>, <code class="docutils literal notranslate"><span class="pre">\LAPLA</span></code>, <code class="docutils literal notranslate"><span class="pre">\ROTOR</span></code>, <code class="docutils literal notranslate"><span class="pre">\CURL</span></code></dt><dd><p>Differential operators. After <code class="docutils literal notranslate"><span class="pre">\easyvectorusesymbols</span></code> (the default) they
+are written with <span class="math notranslate nohighlight">\(\nabla\)</span> (<span class="math notranslate nohighlight">\(\nabla\cdot v\)</span>, <span class="math notranslate nohighlight">\(\nabla f\)</span>, <span class="math notranslate nohighlight">\(\Delta f\)</span>,
+<span class="math notranslate nohighlight">\(\nabla\wedge v\)</span>); after <code class="docutils literal notranslate"><span class="pre">\easyvectoruseletters</span></code> with words
+(div, grad, rot, curl; <code class="docutils literal notranslate"><span class="pre">\LAPLA</span></code> stays <span class="math notranslate nohighlight">\(\Delta\)</span>).</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ARRAY</span></code></dt><dd><p>A small vertically centred array for use inside formulas, with the same
+column specification as <code class="docutils literal notranslate"><span class="pre">EQ</span></code> and tighter spacing than <code class="docutils literal notranslate"><span class="pre">array</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">MATRIX</span></code></dt><dd><p>A replacement of plain TeX <code class="docutils literal notranslate"><span class="pre">\matrix</span></code>: centred columns separated by a
+<code class="docutils literal notranslate"><span class="pre">\quad</span></code>, rows ended by <code class="docutils literal notranslate"><span class="pre">\cr</span></code> or <code class="docutils literal notranslate"><span class="pre">\\</span></code>.</p>
+</dd>
+</dl>
+<section id="partial-and-total-derivatives">
+<h3>Partial and total derivatives<a class="headerlink" href="#partial-and-total-derivatives" title="Link to this heading">#</a></h3>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\ParDer</span><span class="na">[vars]</span><span class="nb">{</span>f<span class="nb">}</span>       <span class="c">% partial derivative of f</span>
+<span class="k">\TotDer</span><span class="na">[vars]</span><span class="nb">{</span>f<span class="nb">}</span>       <span class="c">% total derivative of f, with an upright d</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">\ParDer</span></code> and <code class="docutils literal notranslate"><span class="pre">\TotDer</span></code> take the same arguments. <code class="docutils literal notranslate"><span class="pre">vars</span></code> lists the
+variables of differentiation, each a single token (a letter or a macro
+such as <code class="docutils literal notranslate"><span class="pre">\alpha</span></code>) or a <code class="docutils literal notranslate"><span class="pre">{group}</span></code>; repeated consecutive variables are
+collected into a power, and the total order is written on the
+<span class="math notranslate nohighlight">\(\partial\)</span> or <span class="math notranslate nohighlight">\(\mathrm{d}\)</span> of the numerator. With an empty <code class="docutils literal notranslate"><span class="pre">{f}</span></code> you get
+the operator alone.</p>
+<p>Each command can be typeset as a fraction (the default) or in the inline
+form; the two settings are independent:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Switch</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\easyparderstandard</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">\ParDer</span></code> as a fraction (default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">\easyparderinline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">\ParDer</span></code> in the inline form <span class="math notranslate nohighlight">\(\partial_x^2\,\partial_y\,f\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\easytotderstandard</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">\TotDer</span></code> as a fraction (default)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">\easytotderinline</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">\TotDer</span></code> in the inline form <span class="math notranslate nohighlight">\(\mathrm{d}_x^2\,f\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input</p></th>
+<th class="head"><p>Fraction form (default)</p></th>
+<th class="head"><p>Inline form</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\ParDer[x]{f}</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{\partial f}{\partial x}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\partial_x\,f\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">\ParDer[xxy]{f}</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{\partial^3 f}{\partial x^2\,\partial y}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\partial_x^2\,\partial_y\,f\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\ParDer[xyyz]{f}</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{\partial^4 f}{\partial x\,\partial y^2\,\partial z}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\partial_x\,\partial_y^2\,\partial_z\,f\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">\TotDer[x]{f}</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{\mathrm{d} f}{\mathrm{d} x}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{d}_x\,f\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\TotDer[xx]{f}</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{\mathrm{d}^2 f}{\mathrm{d} x^2}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{d}_x^2\,f\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">\TotDer[t]{}</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{\mathrm{d}}{\mathrm{d} t}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{d}_t\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">\TotDer[tt]{\mathbf{x}}</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\frac{\mathrm{d}^2 \mathbf{x}}{\mathrm{d} t^2}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{d}_t^2\,\mathbf{x}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The switches are local to the current group, so
+<code class="docutils literal notranslate"><span class="pre">{\easytotderinline</span> <span class="pre">\TotDer[t]{u}}</span></code> changes only that formula. With
+<a class="reference internal" href="easyvector.html"><span class="std std-doc">easyvector</span></a>, put a vector component used as a variable in
+braces: <code class="docutils literal notranslate"><span class="pre">\ParDer[{\x[i,j]}]{f}</span></code>.</p>
+</section>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h2>
+<section id="basic-use-of-eq">
+<h3>Basic use of <code class="docutils literal notranslate"><span class="pre">EQ</span></code><a class="headerlink" href="#basic-use-of-eq" title="Link to this heading">#</a></h3>
+<p>Only the referenced equation is numbered:</p>
+<div class="easy-example docutils container">
+<p class="easy-example-caption">Two labelled equations, only <code class="docutils literal notranslate"><span class="pre">eq:1</span></code> is referenced.</p>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\begin</span><span class="nb">{</span>EQ<span class="nb">}</span><span class="k">\label</span><span class="nb">{</span>eq:1<span class="nb">}</span>
+    <span class="k">\frac</span><span class="nb">{</span>x<span class="nb">}{</span>y<span class="nb">}</span> = z
+<span class="k">\end</span><span class="nb">{</span>EQ<span class="nb">}</span>
+<span class="k">\begin</span><span class="nb">{</span>EQ<span class="nb">}</span><span class="k">\label</span><span class="nb">{</span>eq:2<span class="nb">}</span>
+    <span class="k">\frac</span><span class="nb">{</span>a<span class="nb">}{</span>b<span class="nb">}</span> = c
+<span class="k">\end</span><span class="nb">{</span>EQ<span class="nb">}</span>
+I will refer only to <span class="k">\eqref</span><span class="nb">{</span>eq:1<span class="nb">}</span> or,
+in the old style, <span class="k">\refeq</span><span class="nb">{</span>eq:1<span class="nb">}</span>.
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.2" src="_images/doceqn.2.svg" />
+</div>
+</div>
+<p>Between <code class="docutils literal notranslate"><span class="pre">[...]</span></code> the columns are declared as in <code class="docutils literal notranslate"><span class="pre">array</span></code>:</p>
+<div class="easy-example docutils container">
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\begin</span><span class="nb">{</span>EQ<span class="nb">}</span>[rcll]
+   <span class="k">\nabla\cdot</span>(<span class="k">\rho\nabla</span> u)<span class="nb">&amp;</span>=<span class="nb">&amp;</span>f <span class="k">\qquad</span>
+      <span class="nb">&amp;</span><span class="k">\mbox</span><span class="nb">{</span>on <span class="s">$</span><span class="nv">\Omega</span><span class="s">$</span><span class="nb">}</span> <span class="k">\\</span>
+   u<span class="nb">&amp;</span>=<span class="nb">&amp;</span>u<span class="nb">_{</span>0<span class="nb">}&amp;</span><span class="k">\mbox</span><span class="nb">{</span>on <span class="s">$</span><span class="nb">A</span><span class="nv">\subset\partial\Omega</span><span class="s">$</span><span class="nb">}</span> <span class="k">\\</span>
+   (<span class="k">\rho\nabla</span> u)<span class="k">\cdot</span> n<span class="nb">&amp;</span>=<span class="nb">&amp;</span>u<span class="nb">_{</span>1<span class="nb">}</span>
+      <span class="nb">&amp;</span><span class="k">\mbox</span><span class="nb">{</span>on <span class="s">$</span><span class="nb">B</span><span class="nv">\subset\partial\Omega</span><span class="s">$</span><span class="nb">}</span>
+<span class="k">\end</span><span class="nb">{</span>EQ<span class="nb">}</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.3" src="_images/doceqn.3.svg" />
+</div>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">.</span></code> between two column letters removes the space between them;
+<code class="docutils literal notranslate"><span class="pre">\eqmulticol</span></code> spans several columns (example from the <code class="docutils literal notranslate"><span class="pre">eqnarray</span></code> package
+documentation by Roland Winkler):</p>
+<div class="easy-example docutils container">
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\begin</span><span class="nb">{</span>EQ<span class="nb">}</span>[rcl.l]
+  <span class="k">\phi</span> <span class="nb">&amp;</span> = <span class="nb">&amp;</span> <span class="k">\sum</span> <span class="k">\bigg</span>( <span class="nb">&amp;</span> <span class="k">\frac</span><span class="nb">{</span>xxxxxxxxxx<span class="nb">}{</span><span class="k">\phi</span><span class="nb">}</span><span class="k">\\</span>
+       <span class="nb">&amp;</span> <span class="nb">&amp;</span> <span class="nb">&amp;</span> + <span class="k">\frac</span><span class="nb">{</span>yyyyyyyyyy<span class="nb">}{</span><span class="k">\phi</span><span class="nb">}</span> <span class="k">\bigg</span>)<span class="k">\\</span>
+       <span class="nb">&amp;</span> = <span class="nb">&amp;</span> <span class="k">\eqmulticol</span><span class="nb">{</span>2<span class="nb">}{</span>l<span class="nb">}</span>
+             <span class="nb">{</span><span class="k">\frac</span><span class="nb">{</span>zzzzzzzzzz<span class="nb">}{</span><span class="k">\phi</span><span class="nb">}}</span>
+<span class="k">\end</span><span class="nb">{</span>EQ<span class="nb">}</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.4" src="_images/doceqn.4.svg" />
+</div>
+</div>
+</section>
+<section id="numbering-without-a-reference">
+<h3>Numbering without a reference<a class="headerlink" href="#numbering-without-a-reference" title="Link to this heading">#</a></h3>
+<div class="easy-example docutils container">
+<p class="easy-example-caption"><code class="docutils literal notranslate"><span class="pre">\yesnumber</span></code> numbers an equation that is not referenced.</p>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\begin</span><span class="nb">{</span>EQ<span class="nb">}</span>[rcl]<span class="k">\yesnumber</span>
+   a <span class="nb">&amp;</span> = <span class="nb">&amp;</span> <span class="k">\frac</span><span class="nb">{</span>1<span class="nb">}{</span>23<span class="nb">}</span> <span class="k">\\</span>
+   b <span class="nb">&amp;</span> = <span class="nb">&amp;</span> <span class="k">\sqrt</span><span class="nb">{</span><span class="k">\frac</span><span class="nb">{</span>1<span class="nb">}{</span>23<span class="nb">}}</span>
+<span class="k">\end</span><span class="nb">{</span>EQ<span class="nb">}</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.5" src="_images/doceqn.5.svg" />
+</div>
+</div>
+</section>
+<section id="the-eqa-environment">
+<h3>The <code class="docutils literal notranslate"><span class="pre">EQA</span></code> environment<a class="headerlink" href="#the-eqa-environment" title="Link to this heading">#</a></h3>
+<p>Each row has its own number; only the referenced rows and the rows with
+<code class="docutils literal notranslate"><span class="pre">\yesnumber</span></code> are numbered:</p>
+<div class="easy-example docutils container">
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\begin</span><span class="nb">{</span>EQA<span class="nb">}</span>[rcll]
+   <span class="k">\nabla\!\cdot\!</span>(<span class="k">\rho\nabla</span> u)<span class="nb">&amp;</span>=<span class="nb">&amp;</span>f <span class="k">\qquad</span>
+      <span class="nb">&amp;</span><span class="k">\mbox</span><span class="nb">{</span>on <span class="s">$</span><span class="nv">\Omega</span><span class="s">$</span><span class="nb">}</span> 
+   <span class="k">\yesnumber</span> <span class="k">\\</span>
+   u<span class="nb">&amp;</span>=<span class="nb">&amp;</span>u<span class="nb">_{</span>0<span class="nb">}&amp;</span><span class="k">\mbox</span><span class="nb">{</span>on <span class="s">$</span><span class="nb">A</span><span class="nv">\subset\partial\Omega</span><span class="s">$</span><span class="nb">}</span>
+          <span class="k">\label</span><span class="nb">{</span>eq:3<span class="nb">}</span> <span class="k">\\</span>
+   (<span class="k">\rho\nabla</span> u)<span class="k">\!\cdot\!</span>n<span class="nb">&amp;</span>=<span class="nb">&amp;</span>u<span class="nb">_{</span>1<span class="nb">}</span>
+       <span class="nb">&amp;</span><span class="k">\mbox</span><span class="nb">{</span>on <span class="s">$</span><span class="nb">B</span><span class="nv">\subset\partial\Omega</span><span class="s">$</span><span class="nb">}</span>
+          <span class="k">\label</span><span class="nb">{</span>eq:4<span class="nb">}</span>
+<span class="k">\end</span><span class="nb">{</span>EQA<span class="nb">}</span>
+it is referenced only <span class="k">\eqref</span><span class="nb">{</span>eq:4<span class="nb">}</span>!!
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.6" src="_images/doceqn.6.svg" />
+</div>
+</div>
+</section>
+<section id="custom-labels">
+<h3>Custom labels<a class="headerlink" href="#custom-labels" title="Link to this heading">#</a></h3>
+<p>Custom labels are always shown, whether referenced or not:</p>
+<div class="easy-example docutils container">
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\begin</span><span class="nb">{</span>EQA<span class="nb">}</span>[c]
+   <span class="k">\nabla\cdot</span>(<span class="k">\rho\nabla</span> u) = 0
+       <span class="k">\label</span>(eq.1)<span class="nb">{</span>eq:custom:a<span class="nb">}</span> <span class="k">\\</span>
+   <span class="k">\nabla\cdot</span>(<span class="k">\rho\nabla</span> u) = 0
+       <span class="k">\label</span><span class="na">[eq.2]</span><span class="nb">{</span>eq:custom:b<span class="nb">}</span> <span class="k">\\</span>
+   <span class="k">\nabla\cdot</span>(<span class="k">\rho\nabla</span> u) = 0
+       <span class="k">\label</span><span class="na">[***1***]</span>
+<span class="k">\end</span><span class="nb">{</span>EQA<span class="nb">}</span>
+I will refer to <span class="k">\eqref</span><span class="nb">{</span>eq:custom:a<span class="nb">}</span>
+and <span class="k">\eqref</span><span class="nb">{</span>eq:custom:b<span class="nb">}</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.7" src="_images/doceqn.7.svg" />
+</div>
+</div>
+<p>The position of the number of a multi-row <code class="docutils literal notranslate"><span class="pre">EQ</span></code> can be changed:</p>
+<div class="easy-example docutils container">
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\eqlabeltop</span>
+<span class="k">\begin</span><span class="nb">{</span>EQ<span class="nb">}</span><span class="k">\label</span><span class="na">[TOP]</span>
+   <span class="k">\nabla\cdot</span>(<span class="k">\rho\nabla</span> u) = 0 <span class="k">\\</span>
+   <span class="k">\nabla\cdot</span>(<span class="k">\rho\nabla</span> u) = 0
+<span class="k">\end</span><span class="nb">{</span>EQ<span class="nb">}</span>
+***********************************
+<span class="k">\eqlabelbot</span>
+<span class="k">\begin</span><span class="nb">{</span>EQ<span class="nb">}</span><span class="k">\label</span><span class="na">[BOT]</span>
+   <span class="k">\nabla\cdot</span>(<span class="k">\rho\nabla</span> u) = 0 <span class="k">\\</span>
+   <span class="k">\nabla\cdot</span>(<span class="k">\rho\nabla</span> u) = 0 
+<span class="k">\end</span><span class="nb">{</span>EQ<span class="nb">}</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.8" src="_images/doceqn.8.svg" />
+</div>
+</div>
+</section>
+<section id="sub-numbering">
+<h3>Sub-numbering<a class="headerlink" href="#sub-numbering" title="Link to this heading">#</a></h3>
+<p>Instead of a <code class="docutils literal notranslate"><span class="pre">subequations</span></code> environment, use <code class="docutils literal notranslate"><span class="pre">~</span></code> (the current number)
+inside a custom label; <code class="docutils literal notranslate"><span class="pre">\yesnumber</span></code> is needed to step the counter:</p>
+<div class="easy-example docutils container">
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\begin</span><span class="nb">{</span>EQA<span class="nb">}</span>[c]<span class="k">\yesnumber</span>
+   <span class="k">\nabla\cdot</span>(<span class="k">\rho\nabla</span> u) = 0 <span class="k">\label</span>(~.A) <span class="k">\\</span>
+   <span class="k">\nabla\cdot</span>(<span class="k">\rho\nabla</span> u) = 0 <span class="k">\label</span>(~.B) <span class="k">\\</span>
+   <span class="k">\nabla\cdot</span>(<span class="k">\rho\nabla</span> u) = 0 <span class="k">\label</span>(~.C)
+<span class="k">\end</span><span class="nb">{</span>EQA<span class="nb">}</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.9" src="_images/doceqn.9.svg" />
+</div>
+</div>
+</section>
+<section id="flush-left-equations-numbers-on-the-left">
+<h3>Flush-left equations, numbers on the left<a class="headerlink" href="#flush-left-equations-numbers-on-the-left" title="Link to this heading">#</a></h3>
+<p>The options <code class="docutils literal notranslate"><span class="pre">fleqn</span></code> and <code class="docutils literal notranslate"><span class="pre">leqno</span></code>, or the commands <code class="docutils literal notranslate"><span class="pre">\equationleft</span></code> and
+<code class="docutils literal notranslate"><span class="pre">\numberleft</span></code> used locally (restore the defaults with <code class="docutils literal notranslate"><span class="pre">\equationcenter</span></code>
+and <code class="docutils literal notranslate"><span class="pre">\numberright</span></code>), give:</p>
+<div class="easy-example docutils container">
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\begin</span><span class="nb">{</span>EQA<span class="nb">}</span>[rcll]
+   <span class="k">\nabla\cdot</span>(<span class="k">\rho\nabla</span> u)<span class="nb">&amp;</span>=<span class="nb">&amp;</span>f <span class="k">\qquad</span>
+      <span class="nb">&amp;</span><span class="k">\mbox</span><span class="nb">{</span>on <span class="s">$</span><span class="nv">\Omega</span><span class="s">$</span><span class="nb">}</span><span class="k">\yesnumber</span> <span class="k">\\</span>
+   u<span class="nb">&amp;</span>=<span class="nb">&amp;</span>u<span class="nb">_{</span>0<span class="nb">}&amp;</span><span class="k">\mbox</span><span class="nb">{</span>on <span class="s">$</span><span class="nb">A</span><span class="nv">\subset\partial\Omega</span><span class="s">$</span><span class="nb">}</span>
+      <span class="k">\yesnumber\\</span>
+   (<span class="k">\rho\nabla</span> u)<span class="k">\!\cdot\!</span>n<span class="nb">&amp;</span>=<span class="nb">&amp;</span>u<span class="nb">_{</span>1<span class="nb">}</span>
+      <span class="nb">&amp;</span><span class="k">\mbox</span><span class="nb">{</span>on <span class="s">$</span><span class="nb">B</span><span class="nv">\subset\partial\Omega</span><span class="s">$</span><span class="nb">}</span>
+        <span class="k">\label</span><span class="nb">{</span>eq:5<span class="nb">}</span> 
+<span class="k">\end</span><span class="nb">{</span>EQA<span class="nb">}</span>
+it is referenced only <span class="k">\eqref</span><span class="nb">{</span>eq:5<span class="nb">}</span>!!
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.10" src="_images/doceqn.10.svg" />
+</div>
+</div>
+</section>
+<section id="spacing">
+<h3>Spacing<a class="headerlink" href="#spacing" title="Link to this heading">#</a></h3>
+<div class="easy-example docutils container">
+<p class="easy-example-caption">Larger row, column and display spacing.</p>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\eqrowsep</span><span class="nb">{</span>20pt<span class="nb">}</span>
+<span class="k">\eqcolumnsep</span><span class="nb">{</span>10pt<span class="nb">}</span>
+<span class="k">\eqspacing</span><span class="nb">{</span>1cm<span class="nb">}</span>
+bla bla bla bla bla bla bla bla bla bla bla bla
+<span class="k">\begin</span><span class="nb">{</span>EQ<span class="nb">}</span>[rcll]
+   <span class="k">\nabla\cdot</span>(<span class="k">\rho\nabla</span> u)<span class="nb">&amp;</span>=<span class="nb">&amp;</span>f <span class="k">\qquad</span>
+      <span class="nb">&amp;</span><span class="k">\mbox</span><span class="nb">{</span>on <span class="s">$</span><span class="nv">\Omega</span><span class="s">$</span><span class="nb">}</span> <span class="k">\\</span>
+   u<span class="nb">&amp;</span>=<span class="nb">&amp;</span>u<span class="nb">_{</span>0<span class="nb">}&amp;</span><span class="k">\mbox</span><span class="nb">{</span>on <span class="s">$</span><span class="nb">A</span><span class="nv">\subset\partial\Omega</span><span class="s">$</span><span class="nb">}</span> <span class="k">\\</span>
+   (<span class="k">\rho\nabla</span> u)<span class="k">\cdot</span> n<span class="nb">&amp;</span>=<span class="nb">&amp;</span>u<span class="nb">_{</span>1<span class="nb">}</span>
+      <span class="nb">&amp;</span><span class="k">\mbox</span><span class="nb">{</span>on <span class="s">$</span><span class="nb">B</span><span class="nv">\subset\partial\Omega</span><span class="s">$</span><span class="nb">}</span>
+<span class="k">\end</span><span class="nb">{</span>EQ<span class="nb">}</span>
+nonsense, nonsense, nonsense, monsense, nonsense
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.11" src="_images/doceqn.11.svg" />
+</div>
+</div>
+</section>
+<section id="fractions-binomials-boxes">
+<h3>Fractions, binomials, boxes<a class="headerlink" href="#fractions-binomials-boxes" title="Link to this heading">#</a></h3>
+<div class="easy-example docutils container">
+<p class="easy-example-caption"><code class="docutils literal notranslate"><span class="pre">\frac</span></code> with an optional rule thickness, <code class="docutils literal notranslate"><span class="pre">\dfrac</span></code>, <code class="docutils literal notranslate"><span class="pre">\tfrac</span></code>, <code class="docutils literal notranslate"><span class="pre">\binom</span></code>, <code class="docutils literal notranslate"><span class="pre">\boxed</span></code>.</p>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\begin</span><span class="nb">{</span>EQ<span class="nb">}</span>[rclrcl]
+    <span class="k">\frac</span><span class="na">[1pt]</span><span class="nb">{</span><span class="k">\frac</span><span class="nb">{</span>1<span class="nb">}{</span>2<span class="nb">}}{</span><span class="k">\frac</span><span class="nb">{</span>1<span class="nb">}{</span>2<span class="nb">}}</span>
+    <span class="nb">&amp;</span> = <span class="nb">&amp;</span> <span class="k">\frac</span><span class="nb">{</span><span class="k">\frac</span><span class="nb">{</span>1<span class="nb">}{</span>2<span class="nb">}}{</span><span class="k">\frac</span><span class="nb">{</span>1<span class="nb">}{</span>2<span class="nb">}}</span> <span class="k">\qquad</span> <span class="nb">&amp;</span>
+    <span class="k">\dfrac</span><span class="nb">{</span><span class="k">\frac</span><span class="nb">{</span>1<span class="nb">}{</span>2<span class="nb">}}{</span><span class="k">\frac</span><span class="nb">{</span>1<span class="nb">}{</span>2<span class="nb">}}</span>
+    <span class="nb">&amp;</span> = <span class="nb">&amp;</span> <span class="k">\dfrac</span><span class="nb">{</span><span class="k">\frac</span><span class="na">[0pt]</span><span class="nb">{</span>1<span class="nb">}{</span>2<span class="nb">}}{</span><span class="k">\frac</span><span class="nb">{</span>1<span class="nb">}{</span>2<span class="nb">}}</span> <span class="k">\\</span>
+   <span class="k">\tfrac</span><span class="nb">{</span>1<span class="nb">}{</span>2<span class="nb">}</span> <span class="nb">&amp;</span>=<span class="nb">&amp;</span> <span class="k">\frac</span><span class="nb">{</span>1<span class="nb">}{</span>2<span class="nb">}</span><span class="k">\qquad</span> <span class="nb">&amp;</span>
+   <span class="k">\binom</span><span class="nb">{</span>n-1<span class="nb">}{</span>n-k<span class="nb">}</span> <span class="nb">&amp;&amp;</span> <span class="k">\boxed</span><span class="nb">{</span>a+b<span class="nb">}</span>
+<span class="k">\end</span><span class="nb">{</span>EQ<span class="nb">}</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.12" src="_images/doceqn.12.svg" />
+</div>
+</div>
+<div class="easy-example docutils container">
+<p class="easy-example-caption"><code class="docutils literal notranslate"><span class="pre">\eqbox</span></code> with the default and with explicit rule width and separation.</p>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="sb">\[</span>
+<span class="nb">  </span><span class="nv">\eqbox</span><span class="nb">{</span><span class="m">1</span><span class="o">+</span><span class="nv">\dfrac</span><span class="nb">{</span><span class="m">1</span><span class="nb">}{</span><span class="m">2</span><span class="nb">}} </span><span class="nv">\qquad</span>
+<span class="nb">  </span><span class="nv">\eqbox</span><span class="o">(</span><span class="m">1</span><span class="nb">pt,</span><span class="m">20</span><span class="nb">pt</span><span class="o">)</span><span class="nb">{</span><span class="m">1</span><span class="o">+</span><span class="nv">\dfrac</span><span class="nb">{</span><span class="m">1</span><span class="nb">}{</span><span class="m">2</span><span class="nb">}} </span><span class="nv">\qquad</span>
+<span class="nb">  </span><span class="nv">\eqbox</span><span class="o">(</span><span class="m">5</span><span class="nb">pt,</span><span class="m">5</span><span class="nb">pt</span><span class="o">)</span><span class="nb">{</span><span class="m">1</span><span class="o">+</span><span class="nv">\dfrac</span><span class="nb">{</span><span class="m">1</span><span class="nb">}{</span><span class="m">2</span><span class="nb">}}</span>
+<span class="s">\]</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.13" src="_images/doceqn.13.svg" />
+</div>
+</div>
+<div class="easy-example docutils container">
+<p class="easy-example-caption"><code class="docutils literal notranslate"><span class="pre">\norm</span></code> and <code class="docutils literal notranslate"><span class="pre">\abs</span></code>.</p>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="sb">\[</span><span class="nb"> </span><span class="nv">\norm</span><span class="nb">{A}, </span><span class="nv">\qquad</span><span class="nb"> </span><span class="nv">\abs</span><span class="nb">{A} </span><span class="s">\]</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.14" src="_images/doceqn.14.svg" />
+</div>
+</div>
+</section>
+<section id="derivatives">
+<h3>Derivatives<a class="headerlink" href="#derivatives" title="Link to this heading">#</a></h3>
+<div class="easy-example docutils container">
+<p class="easy-example-caption">Each variable is a single token or a group <code class="docutils literal notranslate"><span class="pre">{...}</span></code>.</p>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="sb">\[</span>
+<span class="nb">  </span><span class="nv">\ParDer</span><span class="o">[</span><span class="nb">xyyz</span><span class="o">]</span><span class="nb">{f</span><span class="o">(</span><span class="nb">x,y,z</span><span class="o">)</span><span class="nb">}, </span><span class="nv">\qquad</span>
+<span class="nb">  </span><span class="nv">\ParDer</span><span class="o">[</span><span class="nb">{x^{</span><span class="m">2</span><span class="nb">}}{x^{</span><span class="m">2</span><span class="nb">}}{x^{</span><span class="m">2</span><span class="nb">}}y</span><span class="nv">\alpha</span><span class="o">]</span><span class="nb">{f</span><span class="o">(</span><span class="nb">x,y,z</span><span class="o">)</span><span class="nb">}</span>
+<span class="s">\]</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.15" src="_images/doceqn.15.svg" />
+</div>
+</div>
+<p>With <a class="reference internal" href="easyvector.html"><span class="std std-doc">easyvector</span></a>, a vector component used as a
+variable must be enclosed in braces:</p>
+<div class="easy-example docutils container">
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="sb">\[</span><span class="nb"> </span><span class="nv">\xx</span><span class="nb">,</span><span class="nv">\xx</span><span class="o">[</span><span class="nb">i,j</span><span class="o">]</span><span class="nb"> </span><span class="o">=</span>
+<span class="nb">   </span><span class="nv">\ParDer</span><span class="o">[</span><span class="nv">\xx\xx</span><span class="nb">{</span><span class="nv">\xx</span><span class="o">[</span><span class="nb">i,j</span><span class="o">]</span><span class="nb">}</span><span class="nv">\yy</span><span class="o">]</span><span class="nb">{f</span><span class="o">(</span><span class="nb">x,y,z</span><span class="o">)</span><span class="nb">} </span><span class="s">\]</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.16" src="_images/doceqn.16.svg" />
+</div>
+</div>
+<p>otherwise the result is wrong:</p>
+<div class="easy-example docutils container">
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="sb">\[</span><span class="nb"> </span><span class="nv">\ParDer</span><span class="o">[</span><span class="nv">\xx\xx\xx</span><span class="o">[</span><span class="nb">i,j</span><span class="o">]</span><span class="nv">\yy</span><span class="o">]</span><span class="nb">{f</span><span class="o">(</span><span class="nb">x,y,z</span><span class="o">)</span><span class="nb">} </span><span class="s">\]</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.17" src="_images/doceqn.17.svg" />
+</div>
+</div>
+</section>
+<section id="differential-operators-sums-and-products">
+<h3>Differential operators, sums and products<a class="headerlink" href="#differential-operators-sums-and-products" title="Link to this heading">#</a></h3>
+<div class="easy-example docutils container">
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="sb">\[</span><span class="nb"> </span><span class="nv">\DIV</span><span class="nb">{A}, </span><span class="nv">\qquad</span><span class="nb"> </span><span class="nv">\GRAD</span><span class="nb">{B}, </span><span class="nv">\qquad</span><span class="nb"> </span><span class="nv">\LAPLA</span><span class="nb">{C} </span><span class="s">\]</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.18" src="_images/doceqn.18.svg" />
+</div>
+</div>
+<div class="easy-example docutils container">
+<p class="easy-example-caption"><code class="docutils literal notranslate"><span class="pre">\SUM</span></code> without and with the optional label.</p>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="sb">\[</span>
+<span class="nb">  </span><span class="nv">\SUM</span><span class="nb">{i</span><span class="o">=</span><span class="m">1</span><span class="nb">}{</span><span class="m">100</span><span class="nb">}a_{i},</span><span class="nv">\quad</span>
+<span class="nb">  </span><span class="nv">\SUM</span><span class="o">[</span><span class="m">10</span><span class="o">]</span><span class="nb">{i</span><span class="o">=</span><span class="m">1</span><span class="nb">}{</span><span class="m">100</span><span class="nb">}a_{i}</span>
+<span class="s">\]</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.19" src="_images/doceqn.19.svg" />
+</div>
+</div>
+<div class="easy-example docutils container">
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="sb">\[</span>
+<span class="nb">  </span><span class="nv">\PROD</span><span class="nb">{i</span><span class="o">=</span><span class="m">1</span><span class="nb">}{</span><span class="m">100</span><span class="nb">}a_{i},</span><span class="nv">\quad</span>
+<span class="nb">  </span><span class="nv">\PROD</span><span class="o">[</span><span class="m">10</span><span class="o">]</span><span class="nb">{i</span><span class="o">=</span><span class="m">1</span><span class="nb">}{</span><span class="m">100</span><span class="nb">}a_{i}</span>
+<span class="s">\]</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.20" src="_images/doceqn.20.svg" />
+</div>
+</div>
+</section>
+<section id="array-and-matrix">
+<h3><code class="docutils literal notranslate"><span class="pre">ARRAY</span></code> and <code class="docutils literal notranslate"><span class="pre">MATRIX</span></code><a class="headerlink" href="#array-and-matrix" title="Link to this heading">#</a></h3>
+<div class="easy-example docutils container">
+<p class="easy-example-caption"><code class="docutils literal notranslate"><span class="pre">array</span></code> (left) and <code class="docutils literal notranslate"><span class="pre">ARRAY</span></code> (right).</p>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="sb">\[</span>
+<span class="nb">  </span><span class="nv">\left</span><span class="o">(</span><span class="nv">\begin</span><span class="nb">{array}{cc}</span>
+<span class="nb">    </span><span class="m">1</span><span class="nb">        &amp; </span><span class="nv">\frac</span><span class="nb">{</span><span class="m">1</span><span class="nb">}{</span><span class="m">2</span><span class="nb">} </span><span class="nv">\\</span>
+<span class="nb">        </span><span class="nv">\sqrt</span><span class="nb">{</span><span class="m">3</span><span class="nb">} &amp; </span><span class="nv">\frac</span><span class="nb">{</span><span class="m">2</span><span class="nb">}{</span><span class="nv">\sqrt</span><span class="nb">{</span><span class="m">3</span><span class="nb">}}</span>
+<span class="nb">  </span><span class="nv">\end</span><span class="nb">{array}</span><span class="nv">\right</span><span class="o">)</span><span class="nb">, </span><span class="nv">\qquad</span>
+<span class="nb">  </span><span class="nv">\left</span><span class="o">(</span><span class="nv">\begin</span><span class="nb">{ARRAY}{cc}</span>
+<span class="nb">    </span><span class="m">1</span><span class="nb">        &amp; </span><span class="nv">\frac</span><span class="nb">{</span><span class="m">1</span><span class="nb">}{</span><span class="m">2</span><span class="nb">} </span><span class="nv">\\</span>
+<span class="nb">        </span><span class="nv">\sqrt</span><span class="nb">{</span><span class="m">3</span><span class="nb">} &amp; </span><span class="nv">\frac</span><span class="nb">{</span><span class="m">2</span><span class="nb">}{</span><span class="nv">\sqrt</span><span class="nb">{</span><span class="m">3</span><span class="nb">}}</span>
+<span class="nb">  </span><span class="nv">\end</span><span class="nb">{ARRAY}</span><span class="nv">\right</span><span class="o">)</span><span class="nb">,</span>
+<span class="s">\]</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.21" src="_images/doceqn.21.svg" />
+</div>
+</div>
+<div class="easy-example docutils container">
+<p class="easy-example-caption">Plain TeX <code class="docutils literal notranslate"><span class="pre">\matrix</span></code> (left) and <code class="docutils literal notranslate"><span class="pre">MATRIX</span></code> (right).</p>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="sb">\[</span>
+<span class="nb">  </span><span class="nv">\matrix</span><span class="nb">{</span>
+<span class="nb">    </span><span class="m">1</span><span class="nb">        &amp; </span><span class="nv">\frac</span><span class="nb">{</span><span class="m">1</span><span class="nb">}{</span><span class="m">2</span><span class="nb">} </span><span class="nv">\cr</span>
+<span class="nb">    </span><span class="nv">\sqrt</span><span class="nb">{</span><span class="m">3</span><span class="nb">} &amp; </span><span class="nv">\frac</span><span class="nb">{</span><span class="m">2</span><span class="nb">}{</span><span class="nv">\sqrt</span><span class="nb">{</span><span class="m">3</span><span class="nb">}}</span>
+<span class="nb">  }, </span><span class="nv">\qquad</span>
+<span class="nb">  </span><span class="nv">\begin</span><span class="nb">{MATRIX}</span>
+<span class="nb">    </span><span class="m">1</span><span class="nb">        &amp; </span><span class="nv">\frac</span><span class="nb">{</span><span class="m">1</span><span class="nb">}{</span><span class="m">2</span><span class="nb">} </span><span class="nv">\cr</span>
+<span class="nb">    </span><span class="nv">\sqrt</span><span class="nb">{</span><span class="m">3</span><span class="nb">} &amp; </span><span class="nv">\frac</span><span class="nb">{</span><span class="m">2</span><span class="nb">}{</span><span class="nv">\sqrt</span><span class="nb">{</span><span class="m">3</span><span class="nb">}}</span>
+<span class="nb">  </span><span class="nv">\end</span><span class="nb">{MATRIX},</span>
+<span class="s">\]</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyeqn/doceqn.22" src="_images/doceqn.22.svg" />
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading">Loading</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environments">Environments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#labels-and-references">Labels and references</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#layout-commands">Layout commands</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#macros-of-the-math-option">Macros of the <code class="docutils literal notranslate"><span class="pre">math</span></code> option</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#partial-and-total-derivatives">Partial and total derivatives</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-use-of-eq">Basic use of <code class="docutils literal notranslate"><span class="pre">EQ</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numbering-without-a-reference">Numbering without a reference</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-eqa-environment">The <code class="docutils literal notranslate"><span class="pre">EQA</span></code> environment</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#custom-labels">Custom labels</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sub-numbering">Sub-numbering</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#flush-left-equations-numbers-on-the-left">Flush-left equations, numbers on the left</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spacing">Spacing</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fractions-binomials-boxes">Fractions, binomials, boxes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#derivatives">Derivatives</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#differential-operators-sums-and-products">Differential operators, sums and products</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#array-and-matrix"><code class="docutils literal notranslate"><span class="pre">ARRAY</span></code> and <code class="docutils literal notranslate"><span class="pre">MATRIX</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

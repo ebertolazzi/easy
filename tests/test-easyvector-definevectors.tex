@@ -1,0 +1,15 @@
+% definevectors saves the macros it replaces
+\documentclass{article}
+\usepackage[definevectors]{easyvector}
+\begin{document}
+\typeout{TEST easyvector-oldss \ifx\oldss\undefined FAIL\else PASS\fi}
+\typeout{TEST easyvector-oldaa \ifx\oldaa\oldtt FAIL\else PASS\fi}
+$\AA[i,j] + \Balpha[k]$
+% the saved originals still work in text: \tt is a robust command
+\setbox0\hbox{\oldtt x}\setbox1\hbox{\ttfamily x}
+\typeout{TEST easyvector-oldtt \ifdim\wd0=\wd1 PASS\else FAIL\fi}
+\setbox0\hbox{\oldss\oldaa\oldAA}\setbox1\hbox{\symbol{"FF}\r{a}\r{A}}
+\typeout{TEST easyvector-oldss-aa \ifdim\wd0>0pt PASS\else FAIL\fi}
+\setbox0\hbox{$a\oldgg b\oldll c$}\setbox1\hbox{$a\mathchar"321D b\mathchar"321C c$}% the original \gg, \ll
+\typeout{TEST easyvector-oldgg-ll \ifdim\wd0=\wd1 PASS\else FAIL\fi}
+\end{document}

@@ -1,0 +1,15 @@
+% more than 30 columns and rows (the old limit)
+\documentclass{article}
+\usepackage{easymat,easytable}
+\begin{document}
+\setbox0\hbox{$\begin{MAT}{|ccccccccccccccccccccccccccccccccccc|}
+1&2&3&4&5&6&7&8&9&0&1&2&3&4&5&6&7&8&9&0&1&2&3&4&5&6&7&8&9&0&1&2&3&4&5\\
+\end{MAT}$}
+\setbox1\hbox{\begin{TAB}{|c|}{|cccccccccccccccccccccccccccccccc|}
+1\\2\\3\\4\\5\\6\\7\\8\\9\\0\\1\\2\\3\\4\\5\\6\\7\\8\\9\\0\\1\\2\\3\\4\\5\\6\\7\\8\\9\\0\\1\\2
+\end{TAB}}
+\typeout{WIDTHS \the\wd0\space\the\ht1}
+% 35 columns and 32 rows of digits, each at least 9pt wide or tall
+\typeout{TEST easymat-many-columns \ifdim\wd0>315pt PASS\else FAIL\fi}
+\typeout{TEST easytable-many-rows \ifdim\ht1>288pt PASS\else FAIL\fi}
+\end{document}

@@ -1,0 +1,11 @@
+% \label inside EQ works with the current hyperref
+\documentclass{article}
+\usepackage{easyeqn}
+\usepackage{hyperref}
+\begin{document}
+\begin{EQ}\label{a} x \end{EQ}
+see \eqref{a}
+\makeatletter
+\typeout{TEST easyeqn-hyperref \@ifundefined{r@a}{FAIL}{PASS}}
+\makeatother
+\end{document}

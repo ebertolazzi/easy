@@ -1,0 +1,11 @@
+# latexmk configuration for the EASY manuals (easy_doc/<package>/doc*.tex).
+# Used by `rake pdf`; by hand, from the repository root:
+#   latexmk -cd -r easy_doc/latexmkrc easy_doc/easyeqn/doceqn.tex
+# TEXINPUTS: the examples of the manual, the shared documentation macros
+# and the packages themselves (tex/), so nothing has to be installed.
+$pdf_mode = 1;
+$pdflatex = 'pdflatex -interaction=nonstopmode -halt-on-error -file-line-error %O %S';
+ensure_path('TEXINPUTS', './examples//', '../common//', '../../tex//');
+# easyeqn numbers an equation only once its label is referenced: allow
+# the extra runs this needs
+$max_repeat = 6;

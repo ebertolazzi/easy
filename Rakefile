@@ -1,0 +1,346 @@
+# frozen_string_literal: true
+
+#
+# EASY macros: build the PDF manuals, run the regression tests and build the
+# online documentation (Sphinx, in doc_generate/; see doc_generate/README-DOC.md).
+#
+#   rake pdf          PDF manuals, easy_doc/<package>/doc*.pdf (latexmk)
+#   rake test         regression tests in tests/ (ENGINE=lualatex to change engine)
+#   rake examples     typeset the examples of the manuals as SVG for the web site
+#   rake doc          web site in doc_generate/build/html
+#   rake doc_install  web site copied into docs/ (published by GitHub Pages)
+#   rake doc_clean    remove the generated files of the web site
+#   rake ctan         CTAN upload archive build_ctan/easy.zip (ctan/SUBMISSION.md)
+#   rake clean        remove the LaTeX auxiliary files
+#
+
+%w[colorize fileutils].each do |lib|
+  begin
+    require lib
+  rescue LoadError
+    warn "Install the #{lib} gem:\n $ (sudo) gem install #{lib}"
+    exit 1
+  end
+end
+
+require 'rake/clean'
+require 'shellwords'
+
+PROJECT_ROOT  = File.expand_path(__dir__)
+TEX_DIR       = File.join(PROJECT_ROOT, 'tex')
+MANUAL_DIR    = File.join(PROJECT_ROOT, 'easy_doc')
+TESTS_DIR     = File.join(PROJECT_ROOT, 'tests')
+DOC_DIR       = File.join(PROJECT_ROOT, 'doc_generate')
+DOC_BUILD_DIR = File.join(DOC_DIR, 'build')
+DOC_HTML_DIR  = File.join(DOC_BUILD_DIR, 'html')
+DOC_GEN_DIR   = File.join(DOC_DIR, '_generated')
+DOC_SITE_DIR  = File.join(PROJECT_ROOT, 'docs')
+LATEXMKRC     = File.join(MANUAL_DIR, 'latexmkrc')
+
+# package => main file of its manual (easy_doc/<package>/<main>.tex)
+MANUALS = {
+  'easyeqn'    => 'doceqn',
+  'easymat'    => 'docmat',
+  'easybmat'   => 'docbmat',
+  'easytable'  => 'doctable',
+  'easyvector' => 'docvector',
+  'easybib'    => 'docbib'
+}.freeze
+
+STY_FILES = Dir[File.join(TEX_DIR, '*.sty')].sort
+
+def command_string(*cmd)
+  cmd.flatten.map { |part| Shellwords.escape(part.to_s) }.join(' ')
+end
+
+def yellow_sh(*cmd)
+  puts command_string(*cmd).yellow
+  sh(*cmd)
+end
+
+def tool_on_path?(name)
+  ENV.fetch('PATH', '').split(File::PATH_SEPARATOR).any? do |dir|
+    exe = File.join(dir, name)
+    File.file?(exe) && File.executable?(exe)
+  end
+end
+
+def require_tools(*names)
+  missing = names.reject { |n| tool_on_path?(n) }
+  abort "missing tools: #{missing.join(', ')} (TeX Live / poppler)".red unless missing.empty?
+end
+
+def manual_tex(pkg)
+  File.join(MANUAL_DIR, pkg, "#{MANUALS.fetch(pkg)}.tex")
+end
+
+def manual_pdf(pkg)
+  manual_tex(pkg).sub(/\.tex\z/, '.pdf')
+end
+
+desc 'default task: build the PDF manuals'
+task default: :pdf
+
+# ----------------------------------------------------------------------------
+# PDF manuals
+# ----------------------------------------------------------------------------
+desc 'build the PDF manuals easy_doc/<package>/doc*.pdf with latexmk'
+task :pdf do
+  require_tools('latexmk', 'pdflatex')
+  MANUALS.each_key do |pkg|
+    puts "Manual of #{pkg}".green
+    yellow_sh('latexmk', '-cd', '-r', LATEXMKRC, '-silent', manual_tex(pkg))
+  end
+end
+
+# ----------------------------------------------------------------------------
+# Regression tests
+# ----------------------------------------------------------------------------
+desc 'run the regression tests in tests/ (ENGINE=pdflatex|lualatex|xelatex)'
+task :test do
+  yellow_sh(File.join(TESTS_DIR, 'run.sh'), ENV.fetch('ENGINE', 'pdflatex'))
+end
+
+# ----------------------------------------------------------------------------
+# Examples of the manuals, typeset one by one as SVG for the web site.
+# Only the files shown with their output in the manual (\EXAMPLE, \EXAMPLEA,
+# \EXAMPLESPLIT, \FRAMECODE) are typeset; each one gets the preamble of its
+# manual. The SVG are rebuilt only when the example or a .sty file changes.
+# ----------------------------------------------------------------------------
+EXAMPLE_PREAMBLE = <<~'TEX'
+  \documentclass[11pt]{article}
+  \usepackage[paperwidth=13.5cm,paperheight=60cm,margin=4mm]{geometry}
+  \usepackage{amssymb,color}
+  \usepackage{easymat,easybmat,easytable}
+  \usepackage[definevectors]{easyvector}
+  \usepackage[math]{easyeqn}
+  \pagestyle{empty}
+  \parindent0pt
+TEX
+
+EXAMPLE_EXTRA_PREAMBLE = {
+  'easybib' => <<~'TEX'
+    \usepackage[definethebibliography]{easybib}
+    \newcommand{\AmSTeX}{{$\mathcal{A}$\kern-.1667em
+    \lower.5ex\hbox{$\mathcal{M}$}\kern-.125em$\mathcal{S}$}-\TeX}
+  TEX
+}.freeze
+
+# examples that need another file of the manual after them
+EXAMPLE_TAIL = { 'docbib.5' => '\input{docbib.7}' }.freeze
+
+def manual_examples(pkg)
+  src = File.read(manual_tex(pkg))
+  src.scan(/\\(?:EXAMPLE[A-Z]*|FRAMECODE)\{([^}]+)\}/).flatten
+     .map { |n| n.sub(/\.tex\z/, '') }.uniq
+end
+
+def example_targets
+  MANUALS.keys.flat_map do |pkg|
+    manual_examples(pkg).map do |name|
+      [pkg, name,
+       File.join(MANUAL_DIR, pkg, 'examples', "#{name}.tex"),
+       File.join(DOC_GEN_DIR, pkg, "#{name}.svg")]
+    end
+  end
+end
+
+def typeset_example(pkg, name, src, svg)
+  work = File.join(DOC_BUILD_DIR, 'examples', pkg)
+  FileUtils.mkdir_p(work)
+  FileUtils.mkdir_p(File.dirname(svg))
+  job     = "ex-#{name}" # not "#{name}": TeX would find the example itself
+  wrapper = File.join(work, "#{job}.tex")
+  File.write(wrapper, EXAMPLE_PREAMBLE + EXAMPLE_EXTRA_PREAMBLE.fetch(pkg, '') +
+                      "\\begin{document}\n\\input{#{name}}\n#{EXAMPLE_TAIL.fetch(name, '')}\n\\end{document}\n")
+  texinputs = [File.dirname(src), File.join(TEX_DIR, ''), ''].join(File::PATH_SEPARATOR)
+  env = { 'TEXINPUTS' => "#{texinputs}#{File::PATH_SEPARATOR}" }
+  Dir.chdir(work) do
+    # three runs at most: easyeqn numbers an equation once it is referenced
+    3.times do
+      ok = system(env, 'pdflatex', '-interaction=nonstopmode', '-halt-on-error',
+                  "#{job}.tex", out: File::NULL)
+      return false unless ok
+      break unless File.read("#{job}.log", mode: 'rb').include?('Rerun')
+    end
+    system('pdfcrop', '--margins', '4', "#{job}.pdf", "#{job}-crop.pdf", out: File::NULL) or return false
+    system('pdftocairo', '-svg', "#{job}-crop.pdf", svg) or return false
+  end
+  FileUtils.cp(src, svg.sub(/\.svg\z/, '.tex'))
+  true
+end
+
+desc 'typeset the examples of the manuals as SVG in doc_generate/_generated/'
+task :examples do
+  require_tools('pdflatex', 'pdfcrop', 'pdftocairo')
+  failed = []
+  example_targets.each do |pkg, name, src, svg|
+    next if File.exist?(svg) && File.mtime(svg) >= ([src] + STY_FILES).map { |f| File.mtime(f) }.max
+
+    puts "example #{pkg}/#{name}".yellow
+    failed << "#{pkg}/#{name}" unless typeset_example(pkg, name, src, svg)
+  end
+  if failed.empty?
+    puts 'all examples typeset'.green
+  else
+    abort "examples that failed (logs in #{File.join(DOC_BUILD_DIR, 'examples')}): #{failed.join(', ')}".red
+  end
+end
+
+# ----------------------------------------------------------------------------
+# Web site (Sphinx). The tools come from the conda environment `doxygen-doc`
+# (the same one used for the other projects, see doc_generate/README-DOC.md);
+# DOC_CONDA_ENV overrides its name. If sphinx-build is already on PATH
+# (environment active) it is used directly.
+# ----------------------------------------------------------------------------
+def sphinx_command
+  cmd = ['sphinx-build', '-M', 'html', DOC_DIR, DOC_BUILD_DIR, '--keep-going', '-j', 'auto']
+  return cmd if tool_on_path?('sphinx-build')
+
+  conda = ENV['CONDA_EXE']
+  conda = 'conda' if conda.nil? || conda.empty?
+  env   = ENV.fetch('DOC_CONDA_ENV', 'doxygen-doc')
+  [conda, 'run', '--no-capture-output', '-n', env, *cmd]
+end
+
+desc 'copy the PDF manuals into the web site sources'
+task doc_pdf: :pdf do
+  dest = File.join(DOC_GEN_DIR, 'pdf')
+  FileUtils.mkdir_p(dest)
+  MANUALS.each_key { |pkg| FileUtils.cp(manual_pdf(pkg), dest) }
+end
+
+desc 'build the web site (examples + PDF manuals + Sphinx) in doc_generate/build/html'
+task doc: %i[examples doc_pdf] do
+  yellow_sh(*sphinx_command)
+  index = File.join(DOC_HTML_DIR, 'index.html')
+  abort "Sphinx produced no #{index}".red unless File.exist?(index)
+  puts "Documentation: #{index}".green
+end
+
+desc 'build the web site and copy it into docs/ (published web pages)'
+task doc_install: :doc do
+  FileUtils.mkdir_p(DOC_SITE_DIR)
+  # replace the old site, keeping .nojekyll (needed by GitHub Pages)
+  Dir.children(DOC_SITE_DIR).each do |entry|
+    next if entry == '.nojekyll'
+
+    FileUtils.rm_rf(File.join(DOC_SITE_DIR, entry))
+  end
+  FileUtils.cp_r(File.join(DOC_HTML_DIR, '.'), DOC_SITE_DIR)
+  FileUtils.touch(File.join(DOC_SITE_DIR, '.nojekyll'))
+  puts "Documentation updated in #{DOC_SITE_DIR}".green
+end
+
+desc 'remove the generated files of the web site (docs/ is left alone)'
+task :doc_clean do
+  [DOC_BUILD_DIR, DOC_GEN_DIR].each { |d| FileUtils.rm_rf(d) }
+end
+
+desc 'remove the LaTeX auxiliary files of the manuals and of the tests'
+task :clean do
+  MANUALS.each_key do |pkg|
+    yellow_sh('latexmk', '-cd', '-r', LATEXMKRC, '-c', '-silent', manual_tex(pkg))
+  end
+  FileUtils.rm_rf(File.join(TESTS_DIR, 'build'))
+end
+
+# ----------------------------------------------------------------------------
+# CTAN upload (see ctan/SUBMISSION.md for the data of the upload form).
+#
+# build_ctan/easy.zip contains, as CTAN asks:
+#   easy/          README.md, LICENSE (LPPL 1.3c), CHANGELOG.md, easy.png,
+#                  tex/*.sty, easy_doc/ (PDF manuals and their sources)
+#   easy.tds.zip   the same files in the TeX Directory Structure
+# No auxiliary, hidden or generated-by-tools files; files 0644, dirs 0755.
+# ----------------------------------------------------------------------------
+CTAN_NAME      = 'easy'
+CTAN_BUILD_DIR = File.join(PROJECT_ROOT, 'build_ctan')
+CTAN_DATA      = File.join(PROJECT_ROOT, 'ctan', 'SUBMISSION.md')
+
+def ctan_release_version
+  File.read(File.join(PROJECT_ROOT, 'README.md'))[/^Release (\S+)/, 1] or abort 'no "Release x.y" line in README.md'.red
+end
+
+# [source, destination relative to easy/] of every file of the upload
+def ctan_files
+  files = %w[README.md LICENSE CHANGELOG.md].map { |f| [File.join(PROJECT_ROOT, f), f] }
+  files << [File.join(DOC_DIR, '_static', 'logo.png'), 'easy.png'] # small copy of easy.png
+  STY_FILES.each { |f| files << [f, "tex/#{File.basename(f)}"] }
+  files << [LATEXMKRC, 'easy_doc/latexmkrc']
+  files << [File.join(MANUAL_DIR, 'common', 'easydoc.sty'), 'easy_doc/common/easydoc.sty']
+  MANUALS.each_key do |pkg|
+    files << [manual_tex(pkg), "easy_doc/#{pkg}/#{File.basename(manual_tex(pkg))}"]
+    files << [manual_pdf(pkg), "easy_doc/#{pkg}/#{File.basename(manual_pdf(pkg))}"]
+    Dir[File.join(MANUAL_DIR, pkg, 'examples', '*.tex')].sort.each do |ex|
+      files << [ex, "easy_doc/#{pkg}/examples/#{File.basename(ex)}"]
+    end
+  end
+  files
+end
+
+# TDS location of a file of the upload
+def ctan_tds_path(rel)
+  case rel
+  when %r{\Atex/(.+\.sty)\z}           then "tex/latex/#{CTAN_NAME}/#{Regexp.last_match(1)}"
+  when %r{\Aeasy_doc/\w+/(doc\w+\.pdf)\z} then "doc/latex/#{CTAN_NAME}/#{Regexp.last_match(1)}"
+  when %r{\Aeasy_doc/(.+)\z}           then "source/latex/#{CTAN_NAME}/#{Regexp.last_match(1)}"
+  else "doc/latex/#{CTAN_NAME}/#{rel}"
+  end
+end
+
+def ctan_checks(files)
+  problems = []
+  files.each do |src, rel|
+    problems << "missing #{src}" unless File.file?(src)
+    problems << "bad name #{rel}" if rel =~ /\s|[^\w.\/-]/ || rel.split('/').any? { |p| p.start_with?('.') }
+  end
+  # every package must declare the same release date
+  dates = STY_FILES.to_h { |f| [File.basename(f), File.read(f)[/\\ProvidesPackage\{\w+\}\[(\d{4}\/\d\d\/\d\d)/, 1]] }
+  problems << "\\ProvidesPackage dates differ: #{dates}" if dates.values.uniq.size != 1
+  # the manuals must be up to date with respect to their sources and the packages
+  MANUALS.each_key do |pkg|
+    pdf  = manual_pdf(pkg)
+    srcs = [manual_tex(pkg), *Dir[File.join(MANUAL_DIR, pkg, 'examples', '*.tex')], *STY_FILES]
+    problems << "#{File.basename(pdf)} is older than its sources" if File.exist?(pdf) && File.mtime(pdf) < srcs.map { |f| File.mtime(f) }.max
+  end
+  problems
+end
+
+def zip_dir(parent, entries, zipfile)
+  FileUtils.rm_f(zipfile)
+  # -X: no extra attributes (no uid/gid, no macOS resource forks)
+  Dir.chdir(parent) { sh('zip', '-r', '-X', '-q', zipfile, *entries) }
+end
+
+desc 'prepare the CTAN upload build_ctan/easy.zip (runs the tests and builds the manuals first)'
+task ctan: %i[test pdf] do
+  require_tools('zip', 'unzip')
+  files    = ctan_files
+  problems = ctan_checks(files)
+  abort "CTAN checks failed:\n  #{problems.join("\n  ")}".red unless problems.empty?
+
+  version = ctan_release_version
+  stage   = File.join(CTAN_BUILD_DIR, 'stage')
+  tds     = File.join(CTAN_BUILD_DIR, 'tds')
+  FileUtils.rm_rf(CTAN_BUILD_DIR)
+  files.each do |src, rel|
+    [File.join(stage, CTAN_NAME, rel), File.join(tds, ctan_tds_path(rel))].each do |dest|
+      FileUtils.mkdir_p(File.dirname(dest))
+      FileUtils.cp(src, dest)
+      File.chmod(0o644, dest)
+    end
+  end
+  [stage, tds].each { |d| Dir.glob(File.join(d, '**', '*/')).each { |dir| File.chmod(0o755, dir) } }
+
+  zip_dir(tds, %w[tex doc source], File.join(stage, "#{CTAN_NAME}.tds.zip"))
+  File.chmod(0o644, File.join(stage, "#{CTAN_NAME}.tds.zip"))
+  upload = File.join(CTAN_BUILD_DIR, "#{CTAN_NAME}.zip")
+  zip_dir(stage, [CTAN_NAME, "#{CTAN_NAME}.tds.zip"], upload)
+  FileUtils.cp(CTAN_DATA, CTAN_BUILD_DIR)
+  FileUtils.rm_rf([stage, tds])
+
+  listing = `unzip -Z1 #{Shellwords.escape(upload)}`.split("\n")
+  puts "#{File.basename(upload)}: #{listing.size} entries, #{(File.size(upload) / 1024.0).round} KiB, release #{version}".green
+  puts "Upload #{upload}\nwith the data in #{File.join(CTAN_BUILD_DIR, File.basename(CTAN_DATA))} (https://ctan.org/upload)".green
+end

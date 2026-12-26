@@ -1,0 +1,20 @@
+% \TotDer (total derivative) next to \ParDer (partial derivative)
+\documentclass{article}
+\usepackage[math]{easyeqn}
+\begin{document}
+\setbox0\hbox{$\TotDer[xx]{f}$}
+\setbox1\hbox{$\frac{\mathrm{d}^{2}f}{\mathrm{d}{x}^{2}\,}$}
+\typeout{TEST easyeqn-totder \ifdim\wd0=\wd1 \ifdim\ht0=\ht1 PASS\else FAIL\fi\else FAIL\fi}
+\setbox0\hbox{$\ParDer[xxy]{f}$}
+\setbox1\hbox{$\frac{\partial^{3}f}{\partial{x}^{2}\,\partial{y}\,}$}
+\typeout{TEST easyeqn-parder \ifdim\wd0=\wd1 \ifdim\ht0=\ht1 PASS\else FAIL\fi\else FAIL\fi}
+% inline forms; \easytotderinline does not change \ParDer and vice versa
+\easytotderinline
+\setbox0\hbox{$\TotDer[xx]{f}$}\setbox1\hbox{$\mathrm{d}_{x}^{2}\,f$}
+\typeout{TEST easyeqn-totder-inline \ifdim\wd0=\wd1 PASS\else FAIL\fi}
+\setbox0\hbox{$\ParDer[x]{f}$}\setbox1\hbox{$\frac{\partial f}{\partial{x}\,}$}
+\typeout{TEST easyeqn-parder-unchanged \ifdim\wd0=\wd1 PASS\else FAIL\fi}
+\easytotderstandard
+\setbox0\hbox{$\TotDer[x]{f}$}\setbox1\hbox{$\frac{\mathrm{d}f}{\mathrm{d}{x}\,}$}
+\typeout{TEST easyeqn-totder-standard \ifdim\wd0=\wd1 PASS\else FAIL\fi}
+\end{document}

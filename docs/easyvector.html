@@ -1,0 +1,721 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>easyvector &#8212; EASY macros</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=44feefba" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=d97896ee"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'easyvector';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/logo.png"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="easybib" href="easybib.html" />
+    <link rel="prev" title="easytable" href="easytable.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="5.3" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="EASY macros - home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="EASY macros - home"/>
+  
+  
+    <p class="title logo__title">EASY macros</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easyeqn.html">
+    easyeqn
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easymat.html">
+    easymat
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easybmat.html">
+    easybmat
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easytable.html">
+    easytable
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    easyvector
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easybib.html">
+    easybib
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="compatibility.html">
+    Compatibility
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/easy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easyeqn.html">
+    easyeqn
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easymat.html">
+    easymat
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easybmat.html">
+    easybmat
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easytable.html">
+    easytable
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    easyvector
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="easybib.html">
+    easybib
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="compatibility.html">
+    Compatibility
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/easy" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">easyvector</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="easyvector">
+<h1>easyvector<a class="headerlink" href="#easyvector" title="Link to this heading">#</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">easyvector</span></code> (v1.1, 2026/12/26) gives a C-like syntax for vectors,
+matrices and their components. A macro defined by <code class="docutils literal notranslate"><span class="pre">\newvector</span></code> prints a
+bold symbol when used alone (<em>vector mode</em>) and the plain symbol with
+subscripts and superscripts when followed by <code class="docutils literal notranslate"><span class="pre">[...]</span></code> (<em>scalar mode</em>).
+After <code class="docutils literal notranslate"><span class="pre">\newvector(x)[xv]</span></code>, <code class="docutils literal notranslate"><span class="pre">\xv</span></code> gives <span class="math notranslate nohighlight">\(\mathbf{x}\)</span>, <code class="docutils literal notranslate"><span class="pre">\xv[i,j]</span></code> gives
+<span class="math notranslate nohighlight">\(x_{i,j}\)</span> and <code class="docutils literal notranslate"><span class="pre">\xv[i;k]</span></code> gives <span class="math notranslate nohighlight">\(x_i^k\)</span>.</p>
+<p><a class="reference download internal" download="" href="_downloads/b92e1294cf4d2a13427be286582585d3/docvector.pdf"><code class="xref download docutils literal notranslate"><span class="pre">PDF</span> <span class="pre">manual</span></code></a></p>
+<section id="loading">
+<h2>Loading<a class="headerlink" href="#loading" title="Link to this heading">#</a></h2>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\usepackage</span><span class="na">[definevectors]</span><span class="nb">{</span>easyvector<span class="nb">}</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">definevectors</span></code></p></td>
+<td><p>Predefine <code class="docutils literal notranslate"><span class="pre">\AA</span></code> … <code class="docutils literal notranslate"><span class="pre">\ZZ</span></code> and <code class="docutils literal notranslate"><span class="pre">\aa</span></code> … <code class="docutils literal notranslate"><span class="pre">\zz</span></code> as vectors of the corresponding letter, and the bold Greek vectors <code class="docutils literal notranslate"><span class="pre">\Balpha</span></code>, <code class="docutils literal notranslate"><span class="pre">\Bbeta</span></code>, … <code class="docutils literal notranslate"><span class="pre">\Bomega</span></code>, <code class="docutils literal notranslate"><span class="pre">\BGamma</span></code> … <code class="docutils literal notranslate"><span class="pre">\BOmega</span></code> (also the <code class="docutils literal notranslate"><span class="pre">var</span></code> forms, such as <code class="docutils literal notranslate"><span class="pre">\Bvarepsilon</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">spacesep</span></code></p></td>
+<td><p>Separate the indices with a thin space instead of a comma: <code class="docutils literal notranslate"><span class="pre">\x[i,j]</span></code> gives <span class="math notranslate nohighlight">\(x_{i\,j}\)</span>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">boldcm</span></code></p></td>
+<td><p>Take the bold and the normal symbols from the Computer Modern math italic (<code class="docutils literal notranslate"><span class="pre">cmm</span></code>) instead of <code class="docutils literal notranslate"><span class="pre">\mathbf</span></code>/<code class="docutils literal notranslate"><span class="pre">\mathit</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">boldcc</span></code></p></td>
+<td><p>Take them from the Concrete Roman italic (<code class="docutils literal notranslate"><span class="pre">ccr</span></code>).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">definevectors</span></code> redefines seven standard commands: <code class="docutils literal notranslate"><span class="pre">\aa</span></code> (å), <code class="docutils literal notranslate"><span class="pre">\AA</span></code> (Å),
+<code class="docutils literal notranslate"><span class="pre">\gg</span></code> and <code class="docutils literal notranslate"><span class="pre">\ll</span></code> (the relations <span class="math notranslate nohighlight">\(\gg\)</span>, <span class="math notranslate nohighlight">\(\ll\)</span>), <code class="docutils literal notranslate"><span class="pre">\ss</span></code> (ß), <code class="docutils literal notranslate"><span class="pre">\SS</span></code> and <code class="docutils literal notranslate"><span class="pre">\tt</span></code>.
+The originals are saved as <code class="docutils literal notranslate"><span class="pre">\oldaa</span></code>, <code class="docutils literal notranslate"><span class="pre">\oldAA</span></code>, <code class="docutils literal notranslate"><span class="pre">\oldgg</span></code>, <code class="docutils literal notranslate"><span class="pre">\oldll</span></code>,
+<code class="docutils literal notranslate"><span class="pre">\oldss</span></code>, <code class="docutils literal notranslate"><span class="pre">\oldSS</span></code>, <code class="docutils literal notranslate"><span class="pre">\oldtt</span></code>. In particular <code class="docutils literal notranslate"><span class="pre">\gg</span></code> and <code class="docutils literal notranslate"><span class="pre">\ll</span></code> no longer
+give the relations; write <code class="docutils literal notranslate"><span class="pre">\oldgg</span></code> and <code class="docutils literal notranslate"><span class="pre">\oldll</span></code>, or the amssymb/kernel
+alternatives, in formulas.</p>
+</div>
+</section>
+<section id="defining-vectors">
+<h2>Defining vectors<a class="headerlink" href="#defining-vectors" title="Link to this heading">#</a></h2>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\newvector</span><span class="na">[\scalar,\vector]</span><span class="nb">{</span>name<span class="nb">}</span>      <span class="c">% two arbitrary symbols</span>
+<span class="k">\newvector</span>(letter)[name]               <span class="c">% \mathit{letter} / \mathbf{letter}</span>
+<span class="k">\newvectora</span><span class="nb">{</span>symbol<span class="nb">}{</span>name<span class="nb">}</span>              <span class="c">% the same symbol in both modes</span>
+<span class="k">\newcustomvector</span><span class="na">[\scalar,\vector]</span><span class="nb">{</span>name<span class="nb">}</span><span class="k">\indexmacro</span>
+</pre></div>
+</div>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">\newvector[\scalar,\vector]{name}</span></code></dt><dd><p>Defines <code class="docutils literal notranslate"><span class="pre">\name</span></code>, which prints <code class="docutils literal notranslate"><span class="pre">\vector</span></code> in vector mode and <code class="docutils literal notranslate"><span class="pre">\scalar</span></code> in
+scalar mode. <code class="docutils literal notranslate"><span class="pre">name</span></code> is written without the backslash; if <code class="docutils literal notranslate"><span class="pre">\name</span></code>
+already exists a warning is given and nothing is defined.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">\newvector(letter)[name]</span></code></dt><dd><p>Shortcut for <code class="docutils literal notranslate"><span class="pre">\newvector[\mathit{letter},\mathbf{letter}]{name}</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">\newvectora{symbol}{name}</span></code></dt><dd><p>Uses the same <code class="docutils literal notranslate"><span class="pre">symbol</span></code> in both modes.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">\newcustomvector[\scalar,\vector]{name}\indexmacro</span></code></dt><dd><p>Like <code class="docutils literal notranslate"><span class="pre">\newvector</span></code>, but the indices are typeset by <code class="docutils literal notranslate"><span class="pre">\indexmacro</span></code>, which
+receives the <code class="docutils literal notranslate"><span class="pre">[...]</span></code> part and reads it with its own syntax.</p>
+</dd>
+</dl>
+</section>
+<section id="index-syntax">
+<h2>Index syntax<a class="headerlink" href="#index-syntax" title="Link to this heading">#</a></h2>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\name</span>                     <span class="c">% vector mode: bold symbol</span>
+<span class="k">\name</span><span class="na">[i,j,...,k;x,...,z]</span>  <span class="c">% scalar mode: subscripts i,j,...,k; superscripts x,...,z</span>
+<span class="k">\name</span>![...]               <span class="c">% vector mode with indices</span>
+<span class="k">\name</span><span class="na">[@,j]</span>                <span class="c">% @ prints a bullet and forces vector mode</span>
+</pre></div>
+</div>
+<dl class="simple myst">
+<dt><code class="docutils literal notranslate"><span class="pre">,</span></code></dt><dd><p>Separates the indices.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">;</span></code></dt><dd><p>Separates the subscripts from the superscripts.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">!</span></code></dt><dd><p>Before <code class="docutils literal notranslate"><span class="pre">[</span></code>, keeps the bold symbol although indices follow.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">&#64;</span></code></dt><dd><p>Prints <span class="math notranslate nohighlight">\(\bullet\)</span> as an index and switches to vector mode, as in
+<span class="math notranslate nohighlight">\(\mathbf{A}_{\bullet,j}\)</span> for the <span class="math notranslate nohighlight">\(j\)</span>-th column of a matrix.</p>
+</dd>
+</dl>
+<p>The number of indices is not limited, and the indices may contain other
+vectors with indices (the parser keeps track of nested brackets). Inside
+<code class="docutils literal notranslate"><span class="pre">\ParDer</span></code> and <code class="docutils literal notranslate"><span class="pre">\TotDer</span></code> of <a class="reference internal" href="easyeqn.html"><span class="std std-doc">easyeqn</span></a> put a component in
+braces: <code class="docutils literal notranslate"><span class="pre">\ParDer[{\x[i]}]{f}</span></code>.</p>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h2>
+<section id="newvector">
+<h3><code class="docutils literal notranslate"><span class="pre">\newvector</span></code><a class="headerlink" href="#newvector" title="Link to this heading">#</a></h3>
+<div class="easy-example docutils container">
+<p class="easy-example-caption">Vector mode and scalar mode with two arbitrary symbols.</p>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\newvector</span><span class="na">[\alpha,\beta]</span><span class="nb">{</span>W<span class="nb">}</span>
+<span class="k">\newvector</span><span class="na">[X,\mathbf{X}]</span><span class="nb">{</span>X<span class="nb">}</span>
+<span class="sb">\[</span><span class="nb"> </span><span class="nv">\W</span><span class="nb"> </span><span class="o">=</span><span class="nb"> </span><span class="o">(</span><span class="nv">\W</span><span class="o">[</span><span class="nb">i,j</span><span class="o">])</span><span class="nb">, </span><span class="nv">\qquad</span><span class="nb"> </span><span class="nv">\X</span><span class="nb"> </span><span class="o">=</span><span class="nb"> </span><span class="o">(</span><span class="nv">\X</span><span class="o">[</span><span class="nb">i,j;k</span><span class="o">])</span><span class="s">\]</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyvector/docvector.1" src="_images/docvector.1.svg" />
+</div>
+</div>
+<p>Indices can contain other vectors with indices:</p>
+<div class="easy-example docutils container">
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\newvector</span>(a)[av]
+<span class="k">\newvector</span>(b)[bv]
+<span class="sb">\[</span><span class="nb"> </span><span class="nv">\av</span><span class="nb"> </span><span class="o">=</span><span class="nb"> </span><span class="nv">\pmatrix</span><span class="nb">{ </span><span class="nv">\av</span><span class="o">[</span><span class="m">1</span><span class="nb">,</span><span class="m">1</span><span class="o">]</span><span class="nb"> &amp; </span><span class="nv">\av</span><span class="o">[</span><span class="m">1</span><span class="nb">,</span><span class="m">2</span><span class="o">]</span><span class="nb"> </span><span class="nv">\cr</span>
+<span class="nb">                   </span><span class="nv">\av</span><span class="o">[</span><span class="m">2</span><span class="nb">,</span><span class="m">1</span><span class="o">]</span><span class="nb"> &amp; </span><span class="nv">\av</span><span class="o">[</span><span class="m">2</span><span class="nb">,</span><span class="m">2</span><span class="o">]</span><span class="nb"> </span><span class="nv">\cr</span><span class="nb">}, </span><span class="nv">\qquad</span>
+<span class="nb">   </span><span class="nv">\bv</span><span class="nb"> </span><span class="o">=</span><span class="nb"> </span><span class="nv">\left\{</span><span class="nb"> </span><span class="nv">\bv</span><span class="o">[</span><span class="nv">\gamma</span><span class="nb">,</span><span class="nv">\bv</span><span class="o">[</span><span class="nb">i,j;k</span><span class="o">]</span><span class="nb">;a</span><span class="o">]</span><span class="nb"> </span><span class="nv">\right\}</span>
+<span class="s">\]</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyvector/docvector.2" src="_images/docvector.2.svg" />
+</div>
+</div>
+</section>
+<section id="vector-mode-with-indices">
+<h3>Vector mode with indices<a class="headerlink" href="#vector-mode-with-indices" title="Link to this heading">#</a></h3>
+<div class="easy-example docutils container">
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\newvector</span>(z)[zzz]
+<span class="sb">\[</span><span class="nb"> </span><span class="nv">\zzz</span><span class="o">[</span><span class="m">1</span><span class="nb">,</span><span class="m">2</span><span class="nb">,</span><span class="m">3</span><span class="o">]</span><span class="nb"> </span><span class="nv">\neq</span><span class="nb"> </span><span class="nv">\zzz</span><span class="o">![</span><span class="m">1</span><span class="nb">,</span><span class="m">2</span><span class="nb">,</span><span class="m">3</span><span class="o">]</span><span class="nb"> </span><span class="s">\]</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyvector/docvector.3" src="_images/docvector.3.svg" />
+</div>
+</div>
+</section>
+<section id="custom-indices">
+<h3>Custom indices<a class="headerlink" href="#custom-indices" title="Link to this heading">#</a></h3>
+<p>The macro given to <code class="docutils literal notranslate"><span class="pre">\newcustomvector</span></code> reads the indices with its own
+syntax:</p>
+<div class="easy-example docutils container">
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="k">\def\myindex</span><span class="na">[#1,#2,#3]</span><span class="nb">{_{</span>#1<span class="nb">_{</span>#2<span class="nb">}}^{</span>#3<span class="nb">}}</span>
+<span class="k">\newcustomvector</span><span class="na">[\mathtt{a},\mathbf{a}]</span><span class="nb">{</span>aaa<span class="nb">}</span><span class="k">\myindex</span>
+<span class="sb">\[</span><span class="nb"> </span><span class="nv">\aaa</span><span class="o">[</span><span class="m">1</span><span class="nb">,</span><span class="m">2</span><span class="nb">,</span><span class="m">3</span><span class="o">]</span><span class="nb">, </span><span class="nv">\qquad</span><span class="nb"> </span><span class="nv">\aaa</span><span class="o">[</span><span class="m">3</span><span class="nb">,</span><span class="m">2</span><span class="nb">,</span><span class="m">1</span><span class="o">]</span><span class="nb">, </span><span class="nv">\qquad</span><span class="nb"> </span><span class="nv">\aaa</span><span class="nb"> </span><span class="s">\]</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyvector/docvector.4" src="_images/docvector.4.svg" />
+</div>
+</div>
+</section>
+<section id="the-definevectors-option">
+<h3>The <code class="docutils literal notranslate"><span class="pre">definevectors</span></code> option<a class="headerlink" href="#the-definevectors-option" title="Link to this heading">#</a></h3>
+<div class="easy-example docutils container">
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="sb">\[</span>
+<span class="nb">  </span><span class="nv">\Balpha</span><span class="o">[</span><span class="nb">i,j</span><span class="o">]</span><span class="nb">, </span><span class="nv">\quad</span><span class="nb"> </span><span class="nv">\Balpha</span><span class="nb">,</span>
+<span class="nb">  </span><span class="nv">\quad</span><span class="nb"> </span><span class="nv">\BB</span><span class="o">[</span><span class="nb">i,j</span><span class="o">]</span><span class="nb">, </span><span class="nv">\quad</span><span class="nb"> </span><span class="nv">\BB</span><span class="nb">,</span>
+<span class="s">\]</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyvector/docvector.5" src="_images/docvector.5.svg" />
+</div>
+</div>
+</section>
+<section id="the-convention">
+<h3>The <code class="docutils literal notranslate"><span class="pre">&#64;</span></code> convention<a class="headerlink" href="#the-convention" title="Link to this heading">#</a></h3>
+<div class="easy-example docutils container">
+<p class="easy-example-caption"><code class="docutils literal notranslate"><span class="pre">&#64;</span></code> gives a bullet index and forces vector mode.</p>
+<div class="highlight-latex notranslate"><div class="highlight"><pre><span></span><span class="sb">\[</span><span class="nb"> </span><span class="nv">\AA</span><span class="o">[</span><span class="nb">@,j</span><span class="o">]</span><span class="nb">, </span><span class="nv">\qquad</span><span class="nb"> </span><span class="nv">\Balpha</span><span class="o">[</span><span class="nb">i,j;@</span><span class="o">]</span><span class="nb"> </span><span class="s">\]</span>
+</pre></div>
+</div>
+<div class="easy-example-output docutils container">
+<img alt="output of easyvector/docvector.6" src="_images/docvector.6.svg" />
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading">Loading</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#defining-vectors">Defining vectors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#index-syntax">Index syntax</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#newvector"><code class="docutils literal notranslate"><span class="pre">\newvector</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vector-mode-with-indices">Vector mode with indices</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#custom-indices">Custom indices</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-definevectors-option">The <code class="docutils literal notranslate"><span class="pre">definevectors</span></code> option</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#the-convention">The <code class="docutils literal notranslate"><span class="pre">@</span></code> convention</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

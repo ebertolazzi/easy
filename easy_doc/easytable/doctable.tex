@@ -1,0 +1,147 @@
+
+\documentclass[a4paper,final,11pt]{article}
+
+\usepackage{easydoc}
+\usepackage{easytable}
+
+\title{The package \package{easytable}}
+\date{Version 1.3 --- December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+  The \package{easytable} package is a macro package for writing
+  tables, with equal column widths or equal rows heights or both, with
+  various kinds of rules~(lines) between rows and columns.  It uses an
+  array/tabular-like syntax.
+\end{abstract}
+
+\pagestyle{fpage}
+\def\sectionmark#1{\markboth{The package \package{easytable}}{The package \package{easytable}}}
+\let\chaptermark\sectionmark
+\let\subsectionmark\sectionmark
+
+\section{How to use it}
+%%
+The package is loaded by means of the usual way:
+%%
+\begin{verbatim}
+  \documentclass{article}
+  .
+  .
+  \usepackage[thinlines,thicklines]{easytable}
+  .
+  .
+\end{verbatim}
+%%
+The options \texttt{thinlines} and \texttt{thicklines} are self explanatory
+(\texttt{thiklines}, a misspelled alias of \texttt{thicklines}, is still
+accepted for compatibility).
+
+The package \package{easytable} provides the \envname{TAB} environment
+which is a simple (re)\-implementation of the array---tabular environment,
+with some limitations and some additional features.
+The syntax can be either
+%%
+\begin{verbatim}
+  \begin{TAB}`(eq)'`[ex]'`{cc...c}'`{cc...c}'
+     a & b & ... & n \\
+     ...
+  \end{TAB}
+\end{verbatim}
+%%
+or
+%%
+\begin{verbatim}
+  \begin{TAB}`(eq,mx,my)'`[ex,MX,MY]'`{cc...c}'`{cc...c}'
+     a & b & ... & n \\
+     ...
+  \end{TAB}
+\end{verbatim}
+%%
+\begin{dotlist}
+  \item
+  \verb|(eq)| or \verb|(eq,mx,my)|.  By \verb|eq| you can balance
+  the rows or the column or both, as shown in this table:
+  %%
+  \begin{center}
+    \textbf{Table 1.}\nobreak\\[1em]
+    \begin{tabular}{|l|l|}
+      \hline
+      value of \verb|eq| & effect \\
+      \hline
+      \verb'@' & no balancing \\
+      \verb'r' & equal rows heights \\
+      \verb'c' & equal column widths  \\
+      \verb'b' & equal rows heights and equal column widths \\
+      \verb'e' & equal rows heights and column widths \\
+      \hline
+    \end{tabular}
+  \end{center}
+  %%
+  By \verb|mx| and \verb|my| you can modify the minimum size of the
+  box in the \envname{TAB} environment.
+  This must be a valid measure e.g. \verb|2pt|. 
+  This is useful in writing matrices and vectors.
+  %%
+  \item
+  \verb|[ex]| or \verb|[ex,MX,MY]|.  By \verb|ex| you can specify
+  the amount of extra space around the item in the \envname{TAB}
+  environment.  The default is \verb|2pt|.  By \verb|MX| and \verb|MY|
+  you can modify the minimum size of the whole table in the 
+  \envname{TAB} environment.  This must be a valid measure
+  e.g.~\verb|10cm|.
+  %%  
+  \item
+  The first \verb|{cc...c}| is the definition of the columns and
+  their alignment.  The possible alignment for the columns are:
+  %%
+  \begin{center}
+    \textbf{Table 2.} \nobreak\\[1em]
+    \begin{tabular}{|l|l|}
+      \hline
+      \verb'c' & centering \\
+      \verb'l' & flush left \\
+      \verb'r' & flush right \\
+      \hline
+    \end{tabular}
+  \end{center}
+  %%
+  \item
+  The second \verb|{cc...c}| is the definition of the rows their
+  alignment.  The possible alignment for the rows are:
+  %%
+  \begin{center}
+    \textbf{Table 3.} \\[1em]
+    \begin{tabular}{|l|l|}
+      \hline
+      \verb'c' & centering \\
+      \verb't' & flush top \\
+      \verb'b' & flush bottom \\
+      \hline
+    \end{tabular}
+  \end{center}
+  %%
+\end{dotlist}
+There is no limit on the number of rows and columns; the environments
+\envname{TAB} can be nested up to \verb|8| levels.\\
+%
+\textbf{IMPORTANT:} The functionality of the environment ``TAB'' is 
+the same of the environment \envname{BMAT} the only difference is that its 
+entries are in ``text'' mode not in ``mathematic'' mode. Please read 
+the documentation of the package \package{easybmat} to understand
+how to use ``TAB''.
+
+\section{Dashed and dotted rules}
+%%
+The length of the dashes and the gap between them in the dashed,
+dot-dash and dotted rules can be changed by the commands
+\cmdname{easydashlen}\verb'{dim}' (default \verb|5pt|) and
+\cmdname{easydashsep}\verb'{dim}' (default \verb|2pt|).  They are
+ordinary assignments, so they are local to the current group.  In the
+following example the second \envname{TAB} uses \verb'\easydashlen{2pt}\easydashsep{1pt}':
+%
+\EXAMPLEA{doctable.1}
+%
+
+\end{document}

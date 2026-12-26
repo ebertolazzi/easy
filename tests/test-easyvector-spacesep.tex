@@ -1,0 +1,8 @@
+% spacesep separates the indices with a thin space
+\documentclass{article}
+\usepackage[spacesep]{easyvector}
+\begin{document}
+\newvector(a)[av]
+\setbox0\hbox{$\av[i,j]$}\setbox1\hbox{$\mathit{a}_{i\,j}$}
+\typeout{TEST easyvector-spacesep \ifdim\wd0=\wd1 PASS\else FAIL (\the\wd0)\fi}
+\end{document}

@@ -1,0 +1,11 @@
+% amsmath loaded after easyeqn must not break the numbering of referenced equations
+\documentclass{article}
+\usepackage[math]{easyeqn}
+\usepackage{amsmath}
+\begin{document}
+\begin{EQ}\label{a} x \end{EQ}
+see \eqref{a}
+\makeatletter
+\typeout{TEST easyeqn-amsmath-after \@ifundefined{r@a}{FAIL}{PASS}}
+\makeatother
+\end{document}

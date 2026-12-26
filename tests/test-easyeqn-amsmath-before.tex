@@ -1,0 +1,11 @@
+% with amsmath loaded first, \frac[t]{a}{b} still works and \binom is amsmath's
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage[math]{easyeqn}
+\begin{document}
+\begin{EQ}\label{a} \frac[2pt]{1}{2}+\frac{1}{2}+\binom{n}{k}+\boxed{x} \end{EQ}
+see \eqref{a}
+\makeatletter
+\typeout{TEST easyeqn-amsmath-before \@ifundefined{r@a}{FAIL}{PASS}}
+\makeatother
+\end{document}

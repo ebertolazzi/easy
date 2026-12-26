@@ -1,0 +1,9 @@
+% \tfrac is in text style; \dfrac does not change the style of what follows
+\documentclass{article}
+\usepackage[math]{easyeqn}
+\begin{document}
+\setbox0\hbox{$\tfrac{1}{2}$}\setbox1\hbox{$\textstyle\frac{1}{2}$}
+\typeout{TEST easyeqn-tfrac \ifdim\wd0=\wd1 \ifdim\ht0=\ht1 PASS\else FAIL\fi\else FAIL\fi}
+\setbox0\hbox{$\dfrac{1}{2}\sum_{i=1}^n$}\setbox1\hbox{${\displaystyle\frac{1}{2}}\sum_{i=1}^n$}
+\typeout{TEST easyeqn-dfrac \ifdim\wd0=\wd1 \ifdim\ht0=\ht1 PASS\else FAIL\fi\else FAIL\fi}
+\end{document}

@@ -1,0 +1,9 @@
+% easybib must not overwrite \refname in classes without \bibname
+\documentclass{article}
+\usepackage{easybib}
+\begin{document}
+\def\expected{References}
+\typeout{TEST easybib-refname \ifx\refname\expected PASS\else FAIL (\refname)\fi}
+\def\expected{Bibliography}
+\typeout{TEST easybib-bibname \ifx\bibname\expected PASS\else FAIL\fi}
+\end{document}

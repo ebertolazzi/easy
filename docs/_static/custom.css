@@ -1,0 +1,44 @@
+/* EASY macros documentation: tweaks on top of pydata-sphinx-theme */
+html {
+  --pst-color-primary: #1f5fa8;
+  --pst-color-secondary: #e8590c;
+}
+html[data-theme="dark"] {
+  --pst-color-primary: #74b3f0;
+  --pst-color-secondary: #ff8a4c;
+}
+
+/* landing page */
+img.easy-logo { max-width: 260px; margin: 1rem auto 0 auto; }
+.easy-tagline {
+  font-size: 1.25rem;
+  color: var(--pst-color-text-muted);
+  text-align: center;
+  max-width: 46rem;
+  margin: 0.5rem auto 1.5rem auto;
+}
+.sd-card { transition: transform 0.12s ease-in-out; }
+.sd-card:hover { transform: translateY(-2px); }
+.sd-card .sd-card-title { color: var(--pst-color-primary); }
+
+/* an example: source code above, typeset output below */
+.easy-example {
+  border: 1px solid var(--pst-color-border);
+  border-radius: 0.4rem;
+  margin: 1rem 0 1.5rem 0;
+  overflow: hidden;
+}
+.easy-example-caption {
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  font-weight: 600;
+  background: var(--pst-color-surface);
+}
+.easy-example div.highlight, .easy-example pre { margin: 0; border-radius: 0; border: 0; }
+.easy-example-output {
+  background: #ffffff;          /* the SVG are black on transparent */
+  padding: 0.8rem;
+  text-align: center;
+  border-top: 1px solid var(--pst-color-border);
+}
+.easy-example-output img { max-width: 100%; height: auto; }
