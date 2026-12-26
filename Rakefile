@@ -298,6 +298,49 @@ def ctan_checks(files)
   # every package must declare the same release date
   dates = STY_FILES.to_h { |f| [File.basename(f), File.read(f)[/\\ProvidesPackage\{\w+\}\[(\d{4}\/\d\d\/\d\d)/, 1]] }
   problems << "\\ProvidesPackage dates differ: #{dates}" if dates.values.uniq.size != 1
+  problems.concat(ctan_upload_rules(files))
+  problems.concat(ctan_version_checks)
+  problems
+end
+
+TEXT_EXT = %w[.sty .tex .md .bib].freeze
+
+# rules of https://ctan.org/help/upload-pkg and of the CTAN upload addendum
+def ctan_upload_rules(files)
+  problems = []
+  # file names are compared after lowercasing
+  files.group_by { |_, rel| rel.downcase }.each_value do |same|
+    problems << "names differ only in case: #{same.map(&:last).join(', ')}" if same.size > 1
+  end
+  files.each do |src, rel|
+    next unless File.file?(src)
+    problems << "empty file #{rel}" if File.zero?(src)
+    problems << "symbolic link #{rel}" if File.symlink?(src)
+    next unless TEXT_EXT.include?(File.extname(rel)) || %w[LICENSE latexmkrc].include?(File.basename(rel))
+    text = File.binread(src)
+    problems << "CR line endings in #{rel} (LF only)" if text.include?("\r")
+    problems << "#{rel} is not UTF-8" unless text.dup.force_encoding('UTF-8').valid_encoding?
+    problems << "byte order mark in #{rel}" if text.start_with?("\xEF\xBB\xBF".b)
+    problems << "non-canonical CTAN URL (tex-archive) in #{rel}" if text =~ %r{ctan\.org/tex-archive}
+  end
+  problems << 'README.md missing' unless files.any? { |_, rel| rel == 'README.md' }
+  problems
+end
+
+# The version identifier must be the same everywhere and match the
+# "Version" field of the upload form (CTAN upload addendum, section 3).
+def ctan_version_checks
+  problems = []
+  version  = ctan_release_version
+  log      = File.read(File.join(PROJECT_ROOT, 'CHANGELOG.md'))
+  top      = log[/^## (.+)$/, 1].to_s
+  problems << "CHANGELOG.md has an \"Unreleased\" section: give it a release number" if top =~ /unreleased/i
+  problems << "first CHANGELOG.md section is \"#{top}\", README.md says release #{version}" unless top.start_with?("#{version} ")
+  form = File.read(CTAN_DATA)[/^\| Version \| `([^`]+)`/, 1].to_s
+  problems << "Version in #{File.basename(CTAN_DATA)} is \"#{form}\", README.md says release #{version}" unless form.start_with?("#{version} ")
+  date = File.read(STY_FILES.first)[/\\ProvidesPackage\{\w+\}\[(\d{4}\/\d\d\/\d\d)/, 1].to_s.tr("/", "-")
+  problems << "date in #{File.basename(CTAN_DATA)} (#{form}) differs from \\ProvidesPackage (#{date})" unless form.end_with?(" #{date}")
+  problems << "CHANGELOG.md date (#{top}) differs from \\ProvidesPackage (#{date})" unless top.include?(date.to_s)
   # No modification-time test on the manuals: `ctan` depends on `pdf`, and
   # latexmk has just rebuilt every manual whose sources changed in content.
   # Comparing mtimes gives false alarms after a git checkout or clone, which
