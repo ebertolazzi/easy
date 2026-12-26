@@ -385,3 +385,144 @@ task ctan: %i[test pdf] do
   puts "#{File.basename(upload)}: #{listing.size} entries, #{(File.size(upload) / 1024.0).round} KiB, release #{version}".green
   puts "Upload #{upload}\nwith the data in #{File.join(CTAN_BUILD_DIR, File.basename(CTAN_DATA))} (https://ctan.org/upload)".green
 end
+
+# ----------------------------------------------------------------------------
+# CTAN submission through the API of https://ctan.org/help/submit
+#   rake ctan_validate   validate build_ctan/easy.zip (nothing is uploaded)
+#   rake upload_to_ctan  validate, then upload (asks for confirmation;
+#                        CONFIRM=yes skips the question). It does nothing if
+#                        this release is already on CTAN or was already
+#                        uploaded from here (stamp file ctan/UPLOADED).
+# ----------------------------------------------------------------------------
+CTAN_API      = 'https://www.ctan.org/submit'
+CTAN_PKG_JSON = "https://www.ctan.org/json/3.0/pkg/#{CTAN_NAME}"
+CTAN_STAMP    = File.join(PROJECT_ROOT, 'ctan', 'UPLOADED')
+CTAN_UPLOAD   = File.join(CTAN_BUILD_DIR, "#{CTAN_NAME}.zip")
+
+# text of the section "### <title>..." of ctan/SUBMISSION.md, up to the next heading
+def ctan_section(title)
+  text = File.read(CTAN_DATA)[/^### #{Regexp.escape(title)}[^\n]*\n(.*?)(?=^\#{2,3} |\z)/m, 1]
+  abort "no section \"### #{title}\" in #{CTAN_DATA}".red unless text
+  text.strip.sub(/\n+-{3,}\z/, '').strip
+end
+
+# form fields (names as in https://ctan.org/help/submit); repeated fields are arrays
+def ctan_form
+  form    = File.read(CTAN_DATA)
+  version = form[/^\| Version \| `([^`]+)`/, 1] or abort "no Version in #{CTAN_DATA}".red
+  {
+    'pkg'          => CTAN_NAME,
+    'version'      => version,
+    'author'       => 'Enrico Bertolazzi',
+    'uploader'     => 'Enrico Bertolazzi',
+    'email'        => form[/^\| Uploader email \| (\S+) \|/, 1],
+    'update'       => 'true',
+    'ctanPath'     => "/macros/latex/contrib/#{CTAN_NAME}",
+    'license'      => 'lppl1.3c',
+    'home'         => 'https://ebertolazzi.github.io/easy/',
+    'bugtracker'   => 'https://github.com/ebertolazzi/easy/issues',
+    'repository'   => 'https://github.com/ebertolazzi/easy',
+    'topic'        => %w[collection maths matrix table biblio],
+    'summary'      => ctan_section('Summary'),
+    'description'  => ctan_section('Description'),
+    'announcement' => ctan_section('Announcement'),
+    'note'         => ctan_section('Notes to the CTAN team')
+  }
+end
+
+# POST the form and the archive to CTAN_API/<action>; returns [http code, messages]
+def ctan_post(action)
+  require 'json'
+  require 'open3'
+  abort "#{CTAN_UPLOAD} not found: run `rake ctan` first".red unless File.file?(CTAN_UPLOAD)
+  args = ['curl', '-sS', '-o', '-', '-w', "\n%{http_code}"]
+  ctan_form.each { |k, v| Array(v).each { |x| args += ['--form-string', "#{k}=#{x}"] } }
+  args += ['-F', "file=@#{CTAN_UPLOAD};type=application/zip", "#{CTAN_API}/#{action}"]
+  out, err, st = Open3.capture3(*args)
+  abort "curl failed: #{err}".red unless st.success?
+  body, _, code = out.rpartition("\n")
+  messages = begin
+    JSON.parse(body)
+  rescue JSON::ParserError
+    [['ERROR', body.strip[0, 500]]]
+  end
+  [code.to_i, Array(messages)]
+end
+
+def ctan_report(code, messages)
+  messages.each do |level, *text|
+    line = "#{level}: #{text.join(' ')}"
+    puts(level == 'ERROR' ? line.red : level == 'WARNING' ? line.yellow : line)
+  end
+  puts "HTTP #{code}"
+  if messages.any? { |_, *t| t.join(' ') =~ /currently not possible/i }
+    puts 'CTAN is not accepting submissions at the moment (server side, not a problem of the package): retry later.'.yellow
+  end
+  code == 200 && messages.none? { |level, *| level == 'ERROR' }
+end
+
+# version currently on CTAN (nil if it cannot be read)
+def ctan_current_version
+  require 'json'
+  require 'open3'
+  out, _, st = Open3.capture3('curl', '-sS', '--max-time', '30', CTAN_PKG_JSON)
+  st.success? ? JSON.parse(out).dig('version', 'number') : nil
+rescue JSON::ParserError
+  nil
+end
+
+# reason why this release must not be uploaded again, or nil
+def ctan_already_uploaded
+  version = ctan_release_version
+  if File.file?(CTAN_STAMP) && File.read(CTAN_STAMP)[/^version: (.+)$/, 1].to_s.split.first == version
+    return "release #{version} was already uploaded from here (#{File.read(CTAN_STAMP).strip.tr("\n", ', ')})"
+  end
+  current = ctan_current_version
+  return "release #{version} is already on CTAN (#{CTAN_PKG_JSON})" if current && current.split.first == version
+  nil
+end
+
+desc 'validate build_ctan/easy.zip with the CTAN submission API (nothing is uploaded)'
+task :ctan_validate do
+  puts "Validating #{CTAN_UPLOAD} (#{ctan_form['version']}) at #{CTAN_API}/validate".yellow
+  ok = ctan_report(*ctan_post('validate'))
+  abort 'CTAN validation failed'.red unless ok
+  puts 'CTAN validation passed'.green
+end
+
+desc 'upload build_ctan/easy.zip to CTAN (validates first; skipped if this release was already uploaded; CONFIRM=yes)'
+task :upload_to_ctan do
+  if (reason = ctan_already_uploaded)
+    puts "Nothing to do: #{reason}.".green
+    next
+  end
+  Rake::Task[:ctan_validate].invoke
+  unless ENV['CONFIRM'] == 'yes'
+    print "Upload #{CTAN_UPLOAD} as #{CTAN_NAME} #{ctan_form['version']} to CTAN? Type yes: "
+    answer = $stdin.gets.to_s.strip
+    abort 'Upload cancelled'.yellow unless answer == 'yes'
+  end
+  code, messages = ctan_post('upload')
+  ok = ctan_report(code, messages)
+  abort 'CTAN upload failed'.red unless ok && messages.any? { |_, *t| t.join(' ') =~ /Upload succeeded/ }
+  File.write(CTAN_STAMP, "version: #{ctan_form['version']}\nuploaded: #{Time.now.utc.strftime('%Y-%m-%d %H:%M UTC')}\n")
+  puts "Uploaded. Stamp written to #{CTAN_STAMP}: commit it, so that the upload is not repeated.".green
+end
+
+desc 'check everything before a commit: tests, manuals, CTAN rules (ONLINE=yes: also build the zip and validate it at CTAN)'
+task validation: %i[test pdf] do
+  problems = ctan_checks(ctan_files)
+  abort "Validation failed:\n  #{problems.join("\n  ")}".red unless problems.empty?
+  puts 'Tests, manuals and CTAN rules: OK'.green
+  # files changed by the rebuild (e.g. manuals) must be part of the commit
+  changed = `git -C #{Shellwords.escape(PROJECT_ROOT)} status --porcelain`.lines.map(&:strip)
+  unless changed.empty?
+    puts "Files not yet committed (check they belong to the commit):\n  #{changed.join("\n  ")}".yellow
+  end
+  if ENV['ONLINE'] == 'yes'
+    Rake::Task[:ctan].invoke
+    Rake::Task[:ctan_validate].invoke
+  else
+    puts 'CTAN online validation skipped (ONLINE=yes to run it; nothing is uploaded)'.yellow
+  end
+end

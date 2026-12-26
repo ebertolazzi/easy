@@ -25,7 +25,7 @@ Before uploading, check the points marked **[verify]**.
 | Bug tracker | <https://github.com/ebertolazzi/easy/issues> |
 | Repository | <https://github.com/ebertolazzi/easy> |
 | Support | mailto:enrico.bertolazzi@unitn.it |
-| Topics | `collection` (current catalogue entry); suggested additions `maths`, `matrix`, `table`, `bibliography` **[verify]** the keys in the topic list of the form |
+| Topics | `collection` (current catalogue entry); plus `maths`, `matrix`, `table`, `biblio` (keys checked in <https://www.ctan.org/json/3.0/topics>) |
 | File | `build_ctan/easy.zip` |
 
 ### Summary (one line)
@@ -104,9 +104,13 @@ LPPL 1.3c; every `.sty` file carries the LPPL notice.
 
 - the regression tests (`rake test`) pass and the six manuals are rebuilt
   (`rake pdf`);
-- every file exists, names have no spaces and no hidden files are included;
-- all `\ProvidesPackage` lines carry the same release date;
-- each PDF manual is newer than its sources and the `.sty` files;
+- the rules of <https://ctan.org/help/upload-pkg> and of the CTAN upload
+  addendum: no hidden, auxiliary, empty or symlinked files; names without
+  spaces or special characters and distinct after lowercasing; text files
+  in UTF-8 without BOM and with LF line endings; no `tex-archive` URLs;
+- the version is the same in `README.md` (Release), in the first section
+  of `CHANGELOG.md` (no "Unreleased" section), in this file, and the dates
+  match the `\ProvidesPackage` lines (all equal);
 - files have mode 0644 and directories 0755; the zip carries no extra
   attributes (`zip -X`), so no `__MACOSX` or `.DS_Store` entries.
 
@@ -115,38 +119,23 @@ LPPL 1.3c; every `.sty` file carries the LPPL notice.
 1. Update `Release` in `README.md`, the `\ProvidesPackage` dates and
    versions, `CHANGELOG.md` and the version in this file.
 2. `rake ctan`, then inspect `unzip -l build_ctan/easy.zip`.
-3. `rake doc_install`, commit, tag (`git tag v6.0`) and push, so that the
-   home page and the repository match the upload.
-4. Upload `build_ctan/easy.zip` at <https://ctan.org/upload> with the data
-   above.
+3. `rake doc_install`, `rake validation`, commit, tag (`git tag 6.0`) and
+   push, so that the home page and the repository match the upload.
+4. `rake upload_to_ctan`, or upload `build_ctan/easy.zip` at
+   <https://ctan.org/upload> with the data above.
 
-## Optional: upload from the command line
+## Upload from the command line
 
-The CTAN submission API accepts the same fields
-(<https://ctan.org/help/submit>). Validate first, then upload:
+The Rakefile uses the CTAN submission API (<https://ctan.org/help/submit>)
+with the fields of this file (summary, description, announcement and notes
+are read from the sections above):
 
-```bash
-curl https://ctan.org/submit/validate \
-  --form-string pkg=easy \
-  --form-string version="6.0 2026-12-26" \
-  --form-string author="Enrico Bertolazzi" \
-  --form-string uploader="Enrico Bertolazzi" \
-  --form-string email=enrico.bertolazzi@unitn.it \
-  --form-string update=true \
-  --form-string ctanPath=/macros/latex/contrib/easy \
-  --form-string license=lppl1.3c \
-  --form-string home=https://ebertolazzi.github.io/easy/ \
-  --form-string bugtracker=https://github.com/ebertolazzi/easy/issues \
-  --form-string repository=https://github.com/ebertolazzi/easy \
-  --form-string support=mailto:enrico.bertolazzi@unitn.it \
-  --form-string topic=maths --form-string topic=matrix \
-  --form-string topic=table --form-string topic=bibliography \
-  --form-string summary="Equations with array-like alignment, block matrices, tables, vectors and bibliographies." \
-  --form-string description="$(sed -n '/^### Description/,/^### Announcement/p' ctan/SUBMISSION.md | sed '1d;$d')" \
-  --form-string announcement="$(sed -n '/^### Announcement/,/^### Notes/p' ctan/SUBMISSION.md | sed '1d;$d')" \
-  -F file=@build_ctan/easy.zip
-# same command with https://ctan.org/submit/upload to submit
-```
-
-**[verify]** the field names on <https://ctan.org/help/submit> before using
-the command line: the web form is the reference.
+- `rake validation`: tests, manuals and CTAN rules, to run before a
+  commit; `ONLINE=yes rake validation` also builds the zip and validates it
+  at CTAN (nothing is uploaded);
+- `rake ctan_validate`: validate `build_ctan/easy.zip` at CTAN;
+- `rake upload_to_ctan`: does nothing if this release is already on CTAN
+  (<https://www.ctan.org/json/3.0/pkg/easy>) or was already uploaded from
+  here (stamp file `ctan/UPLOADED`, to commit after the upload); otherwise
+  validates, asks for confirmation (`CONFIRM=yes` to skip the question) and
+  uploads.
