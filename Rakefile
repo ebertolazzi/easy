@@ -298,12 +298,10 @@ def ctan_checks(files)
   # every package must declare the same release date
   dates = STY_FILES.to_h { |f| [File.basename(f), File.read(f)[/\\ProvidesPackage\{\w+\}\[(\d{4}\/\d\d\/\d\d)/, 1]] }
   problems << "\\ProvidesPackage dates differ: #{dates}" if dates.values.uniq.size != 1
-  # the manuals must be up to date with respect to their sources and the packages
-  MANUALS.each_key do |pkg|
-    pdf  = manual_pdf(pkg)
-    srcs = [manual_tex(pkg), *Dir[File.join(MANUAL_DIR, pkg, 'examples', '*.tex')], *STY_FILES]
-    problems << "#{File.basename(pdf)} is older than its sources" if File.exist?(pdf) && File.mtime(pdf) < srcs.map { |f| File.mtime(f) }.max
-  end
+  # No modification-time test on the manuals: `ctan` depends on `pdf`, and
+  # latexmk has just rebuilt every manual whose sources changed in content.
+  # Comparing mtimes gives false alarms after a git checkout or clone, which
+  # rewrites PDFs and sources together in arbitrary order.
   problems
 end
 
