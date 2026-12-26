@@ -9,8 +9,8 @@ sys.path.append(os.path.abspath("_ext"))
 project             = "EASY macros"
 author              = "Enrico Bertolazzi"
 html_show_copyright = False
-version             = "5.3"
-release             = "5.3"
+version             = "6.0"
+release             = "6.0"
 
 # -- General configuration ---------------------------------------------------
 needs_sphinx  = "7.0"

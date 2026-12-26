@@ -1,6 +1,6 @@
 # The EASY macros family
 
-Release 5.3 (December 2026)
+Release 6.0 (December 2026)
 
 <p align="center"><img src="./easy.png" alt="EASY macros" width="260"></p>
 

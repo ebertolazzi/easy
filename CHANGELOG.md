@@ -1,6 +1,6 @@
 # Changelog
 
-## 5.3 — 2026-12-26
+## 6.0 — 2026-12-26
 
 Packages: easy v2.3, easyeqn v2.0, easymat v0.6, easybmat v1.2,
 easytable v1.3, easyvector v1.1, easybib v0.8. They now require LaTeX

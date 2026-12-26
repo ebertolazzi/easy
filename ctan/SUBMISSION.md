@@ -1,4 +1,4 @@
-# CTAN submission data — package `easy`, release 5.3
+# CTAN submission data — package `easy`, release 6.0
 
 Everything needed to fill in the upload form at <https://ctan.org/upload>.
 The archive to upload is produced by `rake ctan`:
@@ -14,7 +14,7 @@ Before uploading, check the points marked **[verify]**.
 | Field | Value |
 |---|---|
 | Name of your contribution | `easy` |
-| Version | `5.3 2026-12-26` |
+| Version | `6.0 2026-12-26` |
 | Author | Enrico Bertolazzi |
 | Uploader name | Enrico Bertolazzi |
 | Uploader email | enrico.bertolazzi@unitn.it |
@@ -59,7 +59,7 @@ documentation is at <https://ebertolazzi.github.io/easy/>.
 
 ### Announcement (sent to the ctan-ann list)
 
-Release 5.3 of the `easy` bundle modernizes all the packages (LaTeX
+Release 6.0 of the `easy` bundle modernizes all the packages (LaTeX
 2020-10 or later, LPPL 1.3c) and fixes several long-standing problems:
 `easyeqn` works again with current `hyperref`, `\eqref` survives `amsmath`
 loaded afterwards, `\tfrac`/`\dfrac` are correct, option `allnumber`
@@ -75,7 +75,7 @@ This is an update of `easy` (catalogue version 0.99). Please note:
 
 - **License change**: from LPPL 1 (`lppl1`) to **LPPL 1.3c** (`lppl1.3c`);
   all files now carry the LPPL 1.3c notice and `LICENSE` is its text.
-- **Version**: the bundle is numbered by release (`5.3`); the packages
+- **Version**: the bundle is numbered by release (`6.0`); the packages
   carry their own versions in `\ProvidesPackage` (easy v2.3, easyeqn v2.0,
   easymat v0.6, easybmat v1.2, easytable v1.3, easyvector v1.1,
   easybib v0.8), all dated 2026/12/26.
@@ -115,7 +115,7 @@ LPPL 1.3c; every `.sty` file carries the LPPL notice.
 1. Update `Release` in `README.md`, the `\ProvidesPackage` dates and
    versions, `CHANGELOG.md` and the version in this file.
 2. `rake ctan`, then inspect `unzip -l build_ctan/easy.zip`.
-3. `rake doc_install`, commit, tag (`git tag v5.3`) and push, so that the
+3. `rake doc_install`, commit, tag (`git tag v6.0`) and push, so that the
    home page and the repository match the upload.
 4. Upload `build_ctan/easy.zip` at <https://ctan.org/upload> with the data
    above.
@@ -128,7 +128,7 @@ The CTAN submission API accepts the same fields
 ```bash
 curl https://ctan.org/submit/validate \
   --form-string pkg=easy \
-  --form-string version="5.3 2026-12-26" \
+  --form-string version="6.0 2026-12-26" \
   --form-string author="Enrico Bertolazzi" \
   --form-string uploader="Enrico Bertolazzi" \
   --form-string email=enrico.bertolazzi@unitn.it \
