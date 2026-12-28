@@ -8,7 +8,7 @@ are declared in the preamble, so the body is written as a plain
 sizes, paths of rules can be drawn through the cells, and `BMAT`
 environments can be nested.
 
-{download}`PDF manual </_generated/pdf/docbmat.pdf>`
+{download}`PDF manual </_generated/pdf/easybmat-doc.pdf>`
 
 ## Loading
 

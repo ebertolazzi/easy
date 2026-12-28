@@ -32,7 +32,7 @@ Option `math` adds macros for fractions, partial and total derivatives,
 sums, boxed formulas and vector operators. EQ and EQA can be mixed with the
 standard environments and work together with `amsmath` and `hyperref`.
 
-[PDF manual](easy_doc/easyeqn/doceqn.pdf)
+[PDF manual](easy_doc/easyeqn/easyeqn-doc.pdf)
 
 ### easymat, easybmat, easytable
 
@@ -48,9 +48,9 @@ Block matrices (`easymat`, `easybmat`) and tables (`easytable`):
   *turtle graphics* syntax (`\addpath`), useful for difficult splittings,
   for example to describe Gaussian elimination.
 
-[PDF manual of easymat](easy_doc/easymat/docmat.pdf) ·
-[PDF manual of easybmat](easy_doc/easybmat/docbmat.pdf) ·
-[PDF manual of easytable](easy_doc/easytable/doctable.pdf)
+[PDF manual of easymat](easy_doc/easymat/easymat-doc.pdf) ·
+[PDF manual of easybmat](easy_doc/easybmat/easybmat-doc.pdf) ·
+[PDF manual of easytable](easy_doc/easytable/easytable-doc.pdf)
 
 ### easyvector
 
@@ -59,7 +59,7 @@ A **C**-like syntax for the components of vectors and matrices: after
 component x<sub>i,j</sub> (`;` starts the superscripts: `\xv[i;k]` →
 x<sub>i</sub><sup>k</sup>).
 
-[PDF manual](easy_doc/easyvector/docvector.pdf)
+[PDF manual](easy_doc/easyvector/easyvector-doc.pdf)
 
 ### easybib
 
@@ -67,7 +67,7 @@ A simple syntax for writing custom bibliographies, emulating and extending
 the bibliography style of *AMS-TeX*; the format of the references is easy to
 customize.
 
-[PDF manual](easy_doc/easybib/docbib.pdf)
+[PDF manual](easy_doc/easybib/easybib-doc.pdf)
 
 > **Note**: for new documents BibTeX or biblatex are the better choice.
 
@@ -76,7 +76,7 @@ customize.
 | Path | Content |
 |---|---|
 | `tex/` | the packages: `easy.sty` (common internals, loaded by the others), `easyeqn.sty`, `easymat.sty`, `easybmat.sty`, `easytable.sty`, `easyvector.sty`, `easybib.sty` |
-| `easy_doc/` | LaTeX manuals: `<package>/doc*.tex`, their examples in `<package>/examples/`, the shared layout `common/easydoc.sty`, `latexmkrc` |
+| `easy_doc/` | LaTeX manuals: `<package>/<package>-doc.tex`, their examples in `<package>/examples/`, the shared layout `common/easydoc.sty`, `latexmkrc` |
 | `doc_generate/` | sources of the online documentation (Sphinx), see `doc_generate/README-DOC.md` (GitHub repository only) |
 | `docs/` | the published web site (GitHub Pages), written by `rake doc_install` (GitHub repository only) |
 | `tests/` | regression tests (`tests/run.sh`, GitHub repository only) |
@@ -94,7 +94,7 @@ rake clean        # remove the LaTeX auxiliary files
 ```
 
 Without rake, a single manual is built with
-`latexmk -cd -r easy_doc/latexmkrc easy_doc/easyeqn/doceqn.tex`.
+`latexmk -cd -r easy_doc/latexmkrc easy_doc/easyeqn/easyeqn-doc.tex`.
 
 ## License
 

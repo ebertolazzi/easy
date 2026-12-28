@@ -6,7 +6,7 @@ mode** instead of math mode. It writes tables whose columns, rows or both
 are balanced to equal sizes, with rules of several kinds between rows and
 columns, all declared in two preambles.
 
-{download}`PDF manual </_generated/pdf/doctable.pdf>`
+{download}`PDF manual </_generated/pdf/easytable-doc.pdf>`
 
 ## Loading
 

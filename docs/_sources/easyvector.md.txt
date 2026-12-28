@@ -7,7 +7,7 @@ subscripts and superscripts when followed by `[...]` (*scalar mode*).
 After `\newvector(x)[xv]`, `\xv` gives $\mathbf{x}$, `\xv[i,j]` gives
 $x_{i,j}$ and `\xv[i;k]` gives $x_i^k$.
 
-{download}`PDF manual </_generated/pdf/docvector.pdf>`
+{download}`PDF manual </_generated/pdf/easyvector-doc.pdf>`
 
 ## Loading
 

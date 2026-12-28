@@ -42,4 +42,4 @@ Optional caption.
 ````
 
 (directive defined in `_ext/easyexample.py`). A PDF manual is linked with
-``{download}`PDF manual </_generated/pdf/docmat.pdf>` ``.
+``{download}`PDF manual </_generated/pdf/easymat-doc.pdf>` ``.

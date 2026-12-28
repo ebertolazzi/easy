@@ -3,7 +3,7 @@
 Everything needed to fill in the upload form at <https://ctan.org/upload>.
 The archive to upload is produced by `rake ctan`:
 
-    build_ctan/easy.zip      (easy/ + easy.tds.zip)
+    build_ctan/easy.zip      (the directory easy/ only, no TDS archive)
 
 Before uploading, check the points marked **[verify]**.
 
@@ -82,23 +82,30 @@ This is an update of `easy` (catalogue version 0.99). Please note:
 - The summary can stay "A collection of easy-to-use macros" if you prefer
   the current one.
 
-The archive contains the directory `easy/` and a TDS archive `easy.tds.zip`
-(`tex/latex/easy`, `doc/latex/easy`, `source/latex/easy`). The PDF
-manuals in `easy/easy_doc/<package>/` are built from the sources in the
-same directories with `latexmk -cd -r easy_doc/latexmkrc
-easy_doc/<package>/doc*.tex` (pdfLaTeX). The file `LICENSE` is the text of
+- Following your feedback on 6.0, the archive no longer contains a TDS
+  archive, and the manuals are renamed `<package>-doc.pdf`
+  (`docmat.pdf` -> `easymat-doc.pdf`, and so on); the old `doc*.pdf`
+  files in the CTAN directory can be removed.
+
+The archive contains only the directory `easy/`. The PDF
+manuals `easy/easy_doc/<package>/<package>-doc.pdf` are built from the
+sources in the same directories with `latexmk -cd -r easy_doc/latexmkrc
+easy_doc/<package>/<package>-doc.tex` (pdfLaTeX). The file `LICENSE` is the text of
 LPPL 1.3c; every `.sty` file carries the LPPL notice.
 
 ---
 
 ## Contents of the archive
 
-| In `easy/` | TDS location |
+| In `easy/` | Content |
 |---|---|
-| `README.md`, `LICENSE`, `CHANGELOG.md`, `easy.png` | `doc/latex/easy/` |
-| `tex/easy.sty`, `easyeqn.sty`, `easymat.sty`, `easybmat.sty`, `easytable.sty`, `easyvector.sty`, `easybib.sty` | `tex/latex/easy/` |
-| `easy_doc/<package>/doc*.pdf` (6 manuals) | `doc/latex/easy/` |
-| `easy_doc/<package>/doc*.tex`, `examples/*.tex`, `common/easydoc.sty`, `latexmkrc` | `source/latex/easy/` |
+| `README.md`, `LICENSE`, `CHANGELOG.md`, `easy.png` | documentation, license |
+| `tex/easy.sty`, `easyeqn.sty`, `easymat.sty`, `easybmat.sty`, `easytable.sty`, `easyvector.sty`, `easybib.sty` | the packages |
+| `easy_doc/<package>/<package>-doc.pdf` (6 manuals) | PDF manuals |
+| `easy_doc/<package>/<package>-doc.tex`, `examples/*.tex`, `common/easydoc.sty`, `latexmkrc` | sources of the manuals |
+
+No `easy.tds.zip`: CTAN installs TDS archives only when a distribution
+asks for them (CTAN feedback on 6.0, 2026-12-28).
 
 ## Checks done by `rake ctan`
 

@@ -1,6 +1,6 @@
-# latexmk configuration for the EASY manuals (easy_doc/<package>/doc*.tex).
+# latexmk configuration for the EASY manuals (easy_doc/<package>/<package>-doc.tex).
 # Used by `rake pdf`; by hand, from the repository root:
-#   latexmk -cd -r easy_doc/latexmkrc easy_doc/easyeqn/doceqn.tex
+#   latexmk -cd -r easy_doc/latexmkrc easy_doc/easyeqn/easyeqn-doc.tex
 # TEXINPUTS: the examples of the manual, the shared documentation macros
 # and the packages themselves (tex/), so nothing has to be installed.
 $pdf_mode = 1;

@@ -8,7 +8,7 @@ get a number, so equations you never cite stay unnumbered. The option
 `math` adds macros for fractions, boxes, norms, partial and total
 derivatives, sums and products, and small arrays.
 
-{download}`PDF manual </_generated/pdf/doceqn.pdf>`
+{download}`PDF manual </_generated/pdf/easyeqn-doc.pdf>`
 
 ## Loading
 

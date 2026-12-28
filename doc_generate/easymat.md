@@ -9,7 +9,7 @@ can be drawn through the cells, and `MAT` environments can be nested.
 For the same environment with the row rules declared in a second preamble
 see [easybmat](easybmat.md).
 
-{download}`PDF manual </_generated/pdf/docmat.pdf>`
+{download}`PDF manual </_generated/pdf/easymat-doc.pdf>`
 
 ## Loading
 

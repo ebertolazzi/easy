@@ -4,7 +4,7 @@
 # EASY macros: build the PDF manuals, run the regression tests and build the
 # online documentation (Sphinx, in doc_generate/; see doc_generate/README-DOC.md).
 #
-#   rake pdf          PDF manuals, easy_doc/<package>/doc*.pdf (latexmk)
+#   rake pdf          PDF manuals, easy_doc/<package>/<package>-doc.pdf (latexmk)
 #   rake test         regression tests in tests/ (ENGINE=lualatex to change engine)
 #   rake examples     typeset the examples of the manuals as SVG for the web site
 #   rake doc          web site in doc_generate/build/html
@@ -39,12 +39,12 @@ LATEXMKRC     = File.join(MANUAL_DIR, 'latexmkrc')
 
 # package => main file of its manual (easy_doc/<package>/<main>.tex)
 MANUALS = {
-  'easyeqn'    => 'doceqn',
-  'easymat'    => 'docmat',
-  'easybmat'   => 'docbmat',
-  'easytable'  => 'doctable',
-  'easyvector' => 'docvector',
-  'easybib'    => 'docbib'
+  'easyeqn'    => 'easyeqn-doc',
+  'easymat'    => 'easymat-doc',
+  'easybmat'   => 'easybmat-doc',
+  'easytable'  => 'easytable-doc',
+  'easyvector' => 'easyvector-doc',
+  'easybib'    => 'easybib-doc'
 }.freeze
 
 STY_FILES = Dir[File.join(TEX_DIR, '*.sty')].sort
@@ -84,7 +84,7 @@ task default: :pdf
 # ----------------------------------------------------------------------------
 # PDF manuals
 # ----------------------------------------------------------------------------
-desc 'build the PDF manuals easy_doc/<package>/doc*.pdf with latexmk'
+desc 'build the PDF manuals easy_doc/<package>/<package>-doc.pdf with latexmk'
 task :pdf do
   require_tools('latexmk', 'pdflatex')
   MANUALS.each_key do |pkg|
@@ -251,7 +251,9 @@ end
 # build_ctan/easy.zip contains, as CTAN asks:
 #   easy/          README.md, LICENSE (LPPL 1.3c), CHANGELOG.md, easy.png,
 #                  tex/*.sty, easy_doc/ (PDF manuals and their sources)
-#   easy.tds.zip   the same files in the TeX Directory Structure
+# No TDS archive: CTAN installs a .tds.zip only when a distribution asks
+# for it (feedback on the 6.0 upload). The manuals are named
+# <package>-doc.pdf, as CTAN recommends.
 # No auxiliary, hidden or generated-by-tools files; files 0644, dirs 0755.
 # ----------------------------------------------------------------------------
 CTAN_NAME      = 'easy'
@@ -277,16 +279,6 @@ def ctan_files
     end
   end
   files
-end
-
-# TDS location of a file of the upload
-def ctan_tds_path(rel)
-  case rel
-  when %r{\Atex/(.+\.sty)\z}           then "tex/latex/#{CTAN_NAME}/#{Regexp.last_match(1)}"
-  when %r{\Aeasy_doc/\w+/(doc\w+\.pdf)\z} then "doc/latex/#{CTAN_NAME}/#{Regexp.last_match(1)}"
-  when %r{\Aeasy_doc/(.+)\z}           then "source/latex/#{CTAN_NAME}/#{Regexp.last_match(1)}"
-  else "doc/latex/#{CTAN_NAME}/#{rel}"
-  end
 end
 
 def ctan_checks(files)
@@ -363,23 +355,19 @@ task ctan: %i[test pdf] do
 
   version = ctan_release_version
   stage   = File.join(CTAN_BUILD_DIR, 'stage')
-  tds     = File.join(CTAN_BUILD_DIR, 'tds')
   FileUtils.rm_rf(CTAN_BUILD_DIR)
   files.each do |src, rel|
-    [File.join(stage, CTAN_NAME, rel), File.join(tds, ctan_tds_path(rel))].each do |dest|
-      FileUtils.mkdir_p(File.dirname(dest))
-      FileUtils.cp(src, dest)
-      File.chmod(0o644, dest)
-    end
+    dest = File.join(stage, CTAN_NAME, rel)
+    FileUtils.mkdir_p(File.dirname(dest))
+    FileUtils.cp(src, dest)
+    File.chmod(0o644, dest)
   end
-  [stage, tds].each { |d| Dir.glob(File.join(d, '**', '*/')).each { |dir| File.chmod(0o755, dir) } }
+  Dir.glob(File.join(stage, '**', '*/')).each { |dir| File.chmod(0o755, dir) }
 
-  zip_dir(tds, %w[tex doc source], File.join(stage, "#{CTAN_NAME}.tds.zip"))
-  File.chmod(0o644, File.join(stage, "#{CTAN_NAME}.tds.zip"))
   upload = File.join(CTAN_BUILD_DIR, "#{CTAN_NAME}.zip")
-  zip_dir(stage, [CTAN_NAME, "#{CTAN_NAME}.tds.zip"], upload)
+  zip_dir(stage, [CTAN_NAME], upload)
   FileUtils.cp(CTAN_DATA, CTAN_BUILD_DIR)
-  FileUtils.rm_rf([stage, tds])
+  FileUtils.rm_rf(stage)
 
   listing = `unzip -Z1 #{Shellwords.escape(upload)}`.split("\n")
   puts "#{File.basename(upload)}: #{listing.size} entries, #{(File.size(upload) / 1024.0).round} KiB, release #{version}".green
@@ -441,9 +429,8 @@ CTAN_HINTS = {
   /Missing README/i                    => "README.md must be at the top level of #{CTAN_NAME}/ in the zip",
   /Missing PDF documentation/i         => 'the PDF manuals are missing from the zip: run `rake pdf` and `rake ctan`',
   /Remainder found/i                   => 'the zip contains generated or version-control files: see the file named in the message',
-  /top level director/i                => "the zip must contain only #{CTAN_NAME}/ (and #{CTAN_NAME}.tds.zip) at the top level",
+  /top level director/i                => "the zip must contain only #{CTAN_NAME}/ at the top level",
   /Empty directory/i                   => 'an empty directory is in the zip',
-  /Illegal path in TDS|Empty TDS archive/i => "problem in #{CTAN_NAME}.tds.zip: see `ctan_tds_path` in the Rakefile",
   /URL is not reachable/i              => 'a URL field (home, bugtracker, repository) cannot be reached by CTAN',
   /Field too long|Empty field|Missing field/i => 'fix the field in ctan/SUBMISSION.md or in `ctan_form` (Rakefile)',
   /Topic not found/i                   => 'topic keys: https://www.ctan.org/json/3.0/topics',

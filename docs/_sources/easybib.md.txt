@@ -7,7 +7,7 @@ and punctuation, in a fixed order. The formats, the order of the fields,
 the style of the labels and of the citations can all be changed, and new
 entry types can be defined.
 
-{download}`PDF manual </_generated/pdf/docbib.pdf>`
+{download}`PDF manual </_generated/pdf/easybib-doc.pdf>`
 
 ```{tip}
 For new documents BibTeX or `biblatex` with a `.bib` database is the
